@@ -94,7 +94,7 @@ function MealDetail() {
 
     }, [mealId]);
 
-    // const avgRating = reviews.length
+    const avgRating = reviews.length ? reviews.reduce((sum,r)=>sum+r.rating,0)/reviews.length:0;
 
 
     if (!meal) {
@@ -106,7 +106,19 @@ function MealDetail() {
 
 
     const unitPrice = meal.price+(size?.extra ??0)+selectedTopping.reduce((sum,t)=> sum+t.price,0);
-
+    const renderStar = (rating:number)=>{
+        return [1,2,3,4,5].map(
+            (star:number) =>{
+                let icondefault = "fa-regular fa-star";
+                if(rating>=star-0.25){
+                    icondefault = "fa-solid fa-star";
+                }else if(rating>=star-0.75){
+                    icondefault = "fa-solid fa-star-half-stroke";
+                }
+                return <i key={star} className={icondefault}></i>;
+            }
+        )
+    }
 
 
 
@@ -121,8 +133,9 @@ function MealDetail() {
                     <span className="meal-detail-category">{meal.category}</span>
                     <h1>{meal.name}</h1>
                     <p>
-                        <i className="fa-solid fa-star"></i>
-                        {meal.rating}
+                        {renderStar(avgRating)}
+                        {avgRating.toFixed(1)}
+                        <span>({reviews.length} đánh giá )</span>
                     </p>
                     <p>{meal.description}</p>
 
@@ -156,10 +169,27 @@ function MealDetail() {
                             ))}
                         </div>
                     )}
-                    {
 
-                    }
                     <p className="meal-detail-price">{unitPrice.toLocaleString()} VND</p>
+                    <div className="meal-detail-reviews">
+                        <h2>Đánh Giá Của khách hàng</h2>
+                        {reviews.length===0 && <p>Chưa có đánh giá nào cho món này</p>}
+                        {reviews.map((review) => (
+                            <div key={review.id} className="meal-detail-review">
+                                <div className="meal-detail-review-head">
+                                    <strong>{review.userName}</strong>
+                                    <span>{new Date(review.createdAt).toLocaleString("vi-VN")}</span>
+                                </div>
+                                <div className="meal-detail-review-stars">
+                                   <span>{review.rating.toFixed(1)}</span>
+                                    {
+                                        renderStar(review.rating)
+                                    }
+                                </div>
+                               <p> {review.comment} </p>
+                            </div>
+                        ))}
+                    </div>
                 </div>
             </div>
         </div>
