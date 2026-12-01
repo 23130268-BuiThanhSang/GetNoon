@@ -10,6 +10,20 @@ type Size = {id:number, label:string, extra:number,note:string};
 type Topping ={id:number, name:string, price:number};
 type Review ={id:number, mealId:number, userId:number,userName:string,rating:number,comment:string, createdAt:string};
 
+const renderStar = (rating:number)=>{
+    return [1,2,3,4,5].map(
+        (star:number) =>{
+            let icondefault = "fa-regular fa-star";
+            if(rating>=star-0.25){
+                icondefault = "fa-solid fa-star";
+            }else if(rating>=star-0.75){
+                icondefault = "fa-solid fa-star-half-stroke";
+            }
+            return <i key={star} className={icondefault}></i>;
+        }
+    )
+}
+
 const API_URL = "http://localhost:3001";
 function MealDetail() {
     const { id } = useParams();
@@ -29,8 +43,8 @@ function MealDetail() {
 
     useEffect(() => {
         if(!meal?.sizeIds?.length) {
-            setSizes([]);
-            setSize(null);
+            // setSizes([]);
+            // setSize(null);
             return;
         }
         let ignore = false;
@@ -50,8 +64,8 @@ function MealDetail() {
 
     useEffect(() => {
         if(!meal?.toppingIds?.length) {
-            setToppings([]);
-            setSelectedTopping([]);
+            // setToppings([]);
+            // setSelectedTopping([]);
             return;
         }
         let ignore = false;
@@ -78,7 +92,7 @@ function MealDetail() {
 
     const mealId = meal?.id;
     useEffect(() => {
-        if(mealId==undefined) {
+        if(mealId===undefined) {
             return;
         }
         let ignore = false;
@@ -100,25 +114,17 @@ function MealDetail() {
     if (!meal) {
         return <h1>Meal not found</h1>;
     }
+    const hasSizes = meal?.sizeIds?.length > 0;
+    const activeSizes = hasSizes ? sizes : [];
+    const activeSize = hasSizes ? size : null;
+    const hasToppings = meal?.toppingIds?.length > 0;
+    const activeToppings = hasToppings ? toppings : [];
+    const activeTopping = hasToppings ? selectedTopping:[];
 
 
 
+    const unitPrice = meal.price+(activeSize?.extra ??0)+activeTopping.reduce((sum,t)=> sum+t.price,0);
 
-
-    const unitPrice = meal.price+(size?.extra ??0)+selectedTopping.reduce((sum,t)=> sum+t.price,0);
-    const renderStar = (rating:number)=>{
-        return [1,2,3,4,5].map(
-            (star:number) =>{
-                let icondefault = "fa-regular fa-star";
-                if(rating>=star-0.25){
-                    icondefault = "fa-solid fa-star";
-                }else if(rating>=star-0.75){
-                    icondefault = "fa-solid fa-star-half-stroke";
-                }
-                return <i key={star} className={icondefault}></i>;
-            }
-        )
-    }
 
 
 
@@ -139,13 +145,13 @@ function MealDetail() {
                     </p>
                     <p>{meal.description}</p>
 
-                    {sizes.length > 0 && (
+                    {activeSizes.length > 0 && (
                         <div className="meal-detail-sizes">
                             <h3>Chọn size</h3>
-                            {sizes.map((s) => (
+                            {activeSizes.map((s) => (
                                 <button
                                     key={s.id}
-                                    className={size?.id === s.id ? "active" : ""}
+                                    className={activeSize?.id === s.id ? "active" : ""}
                                     onClick={() => setSize(s)}
                                 >
                                     {s.label} ({s.note})
@@ -154,14 +160,14 @@ function MealDetail() {
                             ))}
                         </div>
                     )}
-                    {toppings.length > 0 && (
+                    {activeToppings.length > 0 && (
                         <div className="meal-detail-toppings">
                             <h3>Chọn topping</h3>
-                            {toppings.map((t) => (
+                            {activeToppings.map((t) => (
                                 <label key={t.id}>
                                     <input
                                         type="checkbox"
-                                        checked={selectedTopping.some((x) => x.id === t.id)}
+                                        checked={activeTopping.some((x) => x.id === t.id)}
                                         onChange={() => toggleToppings(t)}
                                     />
                                     {t.name} (+{t.price.toLocaleString()}đ)
