@@ -1,4 +1,4 @@
-import {useAppSelector} from "../redux/Hooks/hooks.tsx";
+import { useAppSelector } from "../redux/Hooks/hooks.tsx";
 
 function CartItemSummary() {
     const cartItems = useAppSelector((state) => state.cart.items);
@@ -26,6 +26,19 @@ function CartItemSummary() {
 
                             <div className="cart__summary-info">
                                 <h4>{item.meal.name}</h4>
+
+                                {item.size.length > 0 && (
+                                    <p className="cart__summary-size">
+                                        Size: {item.size.join(", ")}
+                                    </p>
+                                )}
+
+                                {item.topping.length > 0 && (
+                                    <p className="cart__summary-toppings">
+                                        Topping: {item.topping.join(", ")}
+                                    </p>
+                                )}
+
                                 <span>Số phần: {item.quantity}</span>
                                 <strong>
                                     {(item.meal.price * item.quantity).toLocaleString("vi-VN")} VND

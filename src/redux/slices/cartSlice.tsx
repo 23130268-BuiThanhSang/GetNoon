@@ -1,9 +1,11 @@
-import {createSlice, type PayloadAction} from "@reduxjs/toolkit";
-import type {Meal} from "./mealSlice.tsx";
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import type { Meal } from "./mealSlice.tsx";
 
 export type CartItem = {
     cartItemId: string;
     meal: Meal;
+    size: string[];
+    topping: string[];
     quantity: number;
     selected: boolean;
 };
