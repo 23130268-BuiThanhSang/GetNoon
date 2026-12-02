@@ -1,0 +1,323 @@
+.meal-detail {
+  max-width: 1100px;
+  margin: 40px auto 80px;
+  padding: 0 24px;
+  color: #2d2013;
+}
+.meal-detail .back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 28px;
+  color: #6b5b4b;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+.meal-detail .back-btn:hover {
+  color: #166534;
+}
+
+.meal-detail-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 48px;
+}
+
+.meal-image-wrapper {
+  width: 46%;
+  position: sticky;
+  top: 94px;
+}
+.meal-image-wrapper .meal-detail-image {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+  border: 1px solid #ececec;
+}
+
+.meal-detail-info {
+  flex: 1;
+  min-width: 0;
+}
+.meal-detail-info .meal-detail-category {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  color: #2d2013;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.meal-detail-info .meal-title {
+  font-size: 30px;
+  line-height: 1.25;
+  font-weight: 700;
+  margin: 0 0 12px 0;
+  color: #2d2013;
+}
+.meal-detail-info .meal-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.meal-detail-info .meal-rating .stars {
+  color: #f59e0b;
+  font-size: 14px;
+}
+.meal-detail-info .meal-rating .score {
+  font-weight: 600;
+  font-size: 15px;
+  color: #2d2013;
+}
+.meal-detail-info .meal-rating .count {
+  color: #6b5b4b;
+  font-size: 14px;
+}
+.meal-detail-info .meal-description {
+  margin: 0 0 28px 0;
+  line-height: 1.65;
+  color: #6b5b4b;
+  font-size: 15px;
+}
+
+.meal-options {
+  margin-bottom: 24px;
+}
+.meal-options h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 12px 0;
+  color: #2d2013;
+}
+
+.options-grid {
+  display: flex;
+  gap: 12px;
+}
+.options-grid .option-btn {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px 10px;
+  border: 1.5px solid #e5e7eb;
+  background-color: #fff;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.options-grid .option-btn .label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2d2013;
+  text-align: center;
+}
+.options-grid .option-btn .extra {
+  font-size: 13px;
+  color: #6b5b4b;
+}
+.options-grid .option-btn:hover {
+  border-color: #cbd5e1;
+  background-color: #f9fafb;
+}
+.options-grid .option-btn.active {
+  border-color: #166534;
+  background-color: #f0fdf4;
+}
+.options-grid .option-btn.active .label {
+  color: #14532d;
+}
+.options-grid .option-btn.active .extra {
+  color: #166534;
+  font-weight: 600;
+}
+
+.options-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.options-list .topping-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 12px;
+  background-color: #fff;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.options-list .topping-item:hover {
+  border-color: #cbd5e1;
+  background-color: #f9fafb;
+}
+.options-list .topping-item:has(input:checked) {
+  background-color: #f0fdf4;
+  border-color: #166534;
+}
+.options-list .topping-item .checkbox-wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+.options-list .topping-item .checkbox-wrapper input[type=checkbox] {
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0 0;
+  flex-shrink: 0;
+  cursor: pointer;
+  accent-color: #166534;
+}
+.options-list .topping-item .checkbox-wrapper span {
+  font-size: 14px;
+  line-height: 1.4;
+  color: #2d2013;
+  word-break: break-word;
+}
+.options-list .topping-item .price {
+  font-size: 13px;
+  font-weight: 600;
+  color: #14532d;
+  line-height: 1.4;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.meal-actions-bar {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid #ececec;
+}
+.meal-actions-bar .meal-detail-price {
+  font-size: 26px;
+  font-weight: 700;
+  color: #14532d;
+  margin: 0 0 16px 0;
+}
+.meal-actions-bar .action-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.meal-actions-bar .action-controls .quantity-selector {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 50px;
+  background-color: #fff;
+  height: 46px;
+  padding: 0 4px;
+}
+.meal-actions-bar .action-controls .quantity-selector button {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  font-size: 17px;
+  color: #2d2013;
+  cursor: pointer;
+}
+.meal-actions-bar .action-controls .quantity-selector button:hover {
+  background-color: #f3f4f6;
+}
+.meal-actions-bar .action-controls .quantity-selector span {
+  width: 36px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+}
+.meal-actions-bar .action-controls .btn-add-cart {
+  flex: 1;
+  height: 46px;
+  background-color: #166534;
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.meal-actions-bar .action-controls .btn-add-cart:hover {
+  background-color: #14532d;
+}
+
+.meal-detail-reviews {
+  margin-top: 56px;
+  padding-top: 36px;
+  border-top: 1px solid #ececec;
+}
+.meal-detail-reviews h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #2d2013;
+  margin: 0 0 20px 0;
+}
+.meal-detail-reviews > p {
+  color: #6b5b4b;
+  font-size: 14px;
+  margin: 0;
+}
+.meal-detail-reviews .meal-detail-review {
+  background-color: #fff;
+  border: 1px solid #ececec;
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+}
+.meal-detail-reviews .meal-detail-review:last-child {
+  margin-bottom: 0;
+}
+.meal-detail-reviews .meal-detail-review .meal-detail-review-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.meal-detail-reviews .meal-detail-review .meal-detail-review-head strong {
+  font-size: 15px;
+  font-weight: 600;
+  color: #2d2013;
+}
+.meal-detail-reviews .meal-detail-review .meal-detail-review-head span {
+  font-size: 13px;
+  color: #6b5b4b;
+}
+.meal-detail-reviews .meal-detail-review .meal-detail-review-stars {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #f59e0b;
+  margin-bottom: 10px;
+}
+.meal-detail-reviews .meal-detail-review .meal-detail-review-stars span {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2d2013;
+}
+.meal-detail-reviews .meal-detail-review .meal-detail-review-stars i {
+  font-size: 13px;
+}
+.meal-detail-reviews .meal-detail-review p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #6b5b4b;
+}
+
+/*# sourceMappingURL=MealDetail.css.map */

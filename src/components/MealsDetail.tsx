@@ -1,7 +1,8 @@
 import {useAppSelector} from "../redux/Hooks/hooks.tsx";
 import {useEffect, useState} from "react";
-import {Link, useParams} from "react-router-dom";
-
+// import {Link, useParams} from "react-router-dom";
+import "../assets/scss/MealDetail.css";
+import {useParams} from "react-router-dom";
 
 
 
@@ -26,7 +27,7 @@ const renderStar = (rating:number)=>{
 
 const API_URL = "http://localhost:3001";
 function MealDetail() {
-    const { id } = useParams();
+    const {id} = useParams();
 
     const meal = useAppSelector((state) =>
         state.meals.items.find((meal) => meal.id === Number(id))
@@ -38,7 +39,7 @@ function MealDetail() {
     const [toppings, setToppings] = useState<Topping[]>([]);
     const[selectedTopping, setSelectedTopping] = useState<Topping[]>([]);
     const [reviews, setReviews] = useState<Review[]>([]);
-
+    const [quantity, setQuantity] = useState(1);
 
 
     useEffect(() => {
@@ -130,75 +131,100 @@ function MealDetail() {
 
     return (
         <div className="meal-detail">
-            <Link to="/meals">← Back to Meals</Link>
+            {/*<Link className="back-btn" to="/meals">*/}
+            {/*    <i className="fa-solid fa-arrow-left"></i>*/}
+            {/*    Quay lại thực đơn*/}
+            {/*</Link>*/}
 
             <div className="meal-detail-body">
-                <img className="meal-detail-image" src={meal.image} alt={meal.name} />
+                <div className="meal-image-wrapper">
+                    <img className="meal-detail-image" src={meal.image} alt={meal.name} />
+                </div>
+
 
                 <div className="meal-detail-info">
                     <span className="meal-detail-category">{meal.category}</span>
-                    <h1>{meal.name}</h1>
-                    <p>
-                        {renderStar(avgRating)}
-                        {avgRating.toFixed(1)}
-                        <span>({reviews.length} đánh giá )</span>
-                    </p>
-                    <p>{meal.description}</p>
+                    <h1 className="meal-title">{meal.name}</h1>
+                    <div className="meal-rating">
+                        <span className="stars">{renderStar(avgRating)}</span>
+                        <span className="score"> {avgRating.toFixed(1)}</span>
+                        <span className="count">({reviews.length} đánh giá ) </span>
+                    </div>
+                    <p className="meal-description">{meal.description}</p>
 
                     {activeSizes.length > 0 && (
-                        <div className="meal-detail-sizes">
+                        <div className="meal-options sizes">
                             <h3>Chọn size</h3>
-                            {activeSizes.map((s) => (
-                                <button
-                                    key={s.id}
-                                    className={activeSize?.id === s.id ? "active" : ""}
-                                    onClick={() => setSize(s)}
-                                >
-                                    {s.label} ({s.note})
-                                    {s.extra > 0 && ` +${s.extra.toLocaleString()}đ`}
-                                </button>
-                            ))}
+                            <div className="options-grid">
+                                {activeSizes.map((s) => (
+                                    <button
+                                        key={s.id}
+                                        className={`option-btn ${activeSize?.id === s.id ? "active" : ""}`}
+                                        onClick={() => setSize(s)}
+                                    >
+                                        <span className="label">
+                                            {s.label} ({s.note})
+                                        </span>
+                                        {s.extra > 0 && <span className="extra"> {` +${s.extra.toLocaleString()}đ`}</span>}
+                                    </button>
+                                ))}
+                            </div>
                         </div>
                     )}
                     {activeToppings.length > 0 && (
-                        <div className="meal-detail-toppings">
+                        <div className="meal-options toppings">
                             <h3>Chọn topping</h3>
-                            {activeToppings.map((t) => (
-                                <label key={t.id}>
-                                    <input
-                                        type="checkbox"
-                                        checked={activeTopping.some((x) => x.id === t.id)}
-                                        onChange={() => toggleToppings(t)}
-                                    />
-                                    {t.name} (+{t.price.toLocaleString()}đ)
-                                </label>
-                            ))}
+                            <div className="options-list">
+                                {activeToppings.map((t) => (
+                                    <label key={t.id} className="topping-item">
+                                        <div className="checkbox-wrapper">
+                                            <input
+                                                type="checkbox"
+                                                checked={activeTopping.some((x) => x.id === t.id)}
+                                                onChange={() => toggleToppings(t)}
+                                            />
+                                            <span>{t.name}</span>
+                                        </div>
+                                        <span className="price">(+{t.price.toLocaleString()}đ)</span>
+                                    </label>
+                                ))}
+                            </div>
                         </div>
                     )}
-
-                    <p className="meal-detail-price">{unitPrice.toLocaleString()} VND</p>
-                    <div className="meal-detail-reviews">
-                        <h2>Đánh Giá Của khách hàng</h2>
-                        {reviews.length===0 && <p>Chưa có đánh giá nào cho món này</p>}
-                        {reviews.map((review) => (
-                            <div key={review.id} className="meal-detail-review">
-                                <div className="meal-detail-review-head">
-                                    <strong>{review.userName}</strong>
-                                    <span>{new Date(review.createdAt).toLocaleString("vi-VN")}</span>
-                                </div>
-                                <div className="meal-detail-review-stars">
-                                   <span>{review.rating.toFixed(1)}</span>
-                                    {
-                                        renderStar(review.rating)
-                                    }
-                                </div>
-                               <p> {review.comment} </p>
+                    <div className="meal-actions-bar">
+                        <p className="meal-detail-price">{(unitPrice*quantity).toLocaleString()} VND</p>
+                        <div className="action-controls">
+                            <div className="quantity-selector">
+                                <button onClick={() => setQuantity(q => Math.max(1, q - 1))}>-</button>
+                                <span>{quantity}</span>
+                                <button onClick={() => setQuantity(q => q + 1)}>+</button>
                             </div>
-                        ))}
+                            <button className="btn-add-cart">Thêm vào giỏ hàng</button>
+                        </div>
                     </div>
                 </div>
             </div>
+            <div className="meal-detail-reviews">
+                <h2>Đánh Giá Của khách hàng</h2>
+                {reviews.length===0 && <p>Chưa có đánh giá nào cho món này</p>}
+                {reviews.map((review) => (
+                    <div key={review.id} className="meal-detail-review">
+                        <div className="meal-detail-review-head">
+                            <strong>{review.userName}</strong>
+                            <span>{new Date(review.createdAt).toLocaleString("vi-VN")}</span>
+                        </div>
+                        <div className="meal-detail-review-stars">
+                            <span>{review.rating.toFixed(1)}</span>
+                            {
+                                renderStar(review.rating)
+                            }
+                        </div>
+                        <p> {review.comment} </p>
+                    </div>
+                ))}
+            </div>
         </div>
+
     );
 }
 
