@@ -1,7 +1,8 @@
 import {useAppSelector} from "../redux/Hooks/hooks.tsx";
 import {useEffect, useState} from "react";
-import {Link, useParams} from "react-router-dom";
-
+// import {Link, useParams} from "react-router-dom";
+import "../assets/scss/MealDetail.css";
+import {useParams} from "react-router-dom";
 
 
 
@@ -10,9 +11,23 @@ type Size = {id:number, label:string, extra:number,note:string};
 type Topping ={id:number, name:string, price:number};
 type Review ={id:number, mealId:number, userId:number,userName:string,rating:number,comment:string, createdAt:string};
 
+const renderStar = (rating:number)=>{
+    return [1,2,3,4,5].map(
+        (star:number) =>{
+            let icondefault = "fa-regular fa-star";
+            if(rating>=star-0.25){
+                icondefault = "fa-solid fa-star";
+            }else if(rating>=star-0.75){
+                icondefault = "fa-solid fa-star-half-stroke";
+            }
+            return <i key={star} className={icondefault}></i>;
+        }
+    )
+}
+
 const API_URL = "http://localhost:3001";
 function MealDetail() {
-    const { id } = useParams();
+    const {id} = useParams();
 
     const meal = useAppSelector((state) =>
         state.meals.items.find((meal) => meal.id === Number(id))
@@ -24,13 +39,13 @@ function MealDetail() {
     const [toppings, setToppings] = useState<Topping[]>([]);
     const[selectedTopping, setSelectedTopping] = useState<Topping[]>([]);
     const [reviews, setReviews] = useState<Review[]>([]);
-
+    const [quantity, setQuantity] = useState(1);
 
 
     useEffect(() => {
         if(!meal?.sizeIds?.length) {
-            setSizes([]);
-            setSize(null);
+            // setSizes([]);
+            // setSize(null);
             return;
         }
         let ignore = false;
@@ -50,8 +65,8 @@ function MealDetail() {
 
     useEffect(() => {
         if(!meal?.toppingIds?.length) {
-            setToppings([]);
-            setSelectedTopping([]);
+            // setToppings([]);
+            // setSelectedTopping([]);
             return;
         }
         let ignore = false;
@@ -78,7 +93,7 @@ function MealDetail() {
 
     const mealId = meal?.id;
     useEffect(() => {
-        if(mealId==undefined) {
+        if(mealId===undefined) {
             return;
         }
         let ignore = false;
@@ -94,75 +109,122 @@ function MealDetail() {
 
     }, [mealId]);
 
-    // const avgRating = reviews.length
+    const avgRating = reviews.length ? reviews.reduce((sum,r)=>sum+r.rating,0)/reviews.length:0;
 
 
     if (!meal) {
         return <h1>Meal not found</h1>;
     }
+    const hasSizes = meal?.sizeIds?.length > 0;
+    const activeSizes = hasSizes ? sizes : [];
+    const activeSize = hasSizes ? size : null;
+    const hasToppings = meal?.toppingIds?.length > 0;
+    const activeToppings = hasToppings ? toppings : [];
+    const activeTopping = hasToppings ? selectedTopping:[];
 
 
 
-
-
-    const unitPrice = meal.price+(size?.extra ??0)+selectedTopping.reduce((sum,t)=> sum+t.price,0);
+    const unitPrice = meal.price+(activeSize?.extra ??0)+activeTopping.reduce((sum,t)=> sum+t.price,0);
 
 
 
 
     return (
         <div className="meal-detail">
-            <Link to="/meals">← Back to Meals</Link>
+            {/*<Link className="back-btn" to="/meals">*/}
+            {/*    <i className="fa-solid fa-arrow-left"></i>*/}
+            {/*    Quay lại thực đơn*/}
+            {/*</Link>*/}
 
             <div className="meal-detail-body">
-                <img className="meal-detail-image" src={meal.image} alt={meal.name} />
+                <div className="meal-image-wrapper">
+                    <img className="meal-detail-image" src={meal.image} alt={meal.name} />
+                </div>
+
 
                 <div className="meal-detail-info">
                     <span className="meal-detail-category">{meal.category}</span>
-                    <h1>{meal.name}</h1>
-                    <p>
-                        <i className="fa-solid fa-star"></i>
-                        {meal.rating}
-                    </p>
-                    <p>{meal.description}</p>
+                    <h1 className="meal-title">{meal.name}</h1>
+                    <div className="meal-rating">
+                        <span className="stars">{renderStar(avgRating)}</span>
+                        <span className="score"> {avgRating.toFixed(1)}</span>
+                        <span className="count">({reviews.length} đánh giá ) </span>
+                    </div>
+                    <p className="meal-description">{meal.description}</p>
 
-                    {sizes.length > 0 && (
-                        <div className="meal-detail-sizes">
+                    {activeSizes.length > 0 && (
+                        <div className="meal-options sizes">
                             <h3>Chọn size</h3>
-                            {sizes.map((s) => (
-                                <button
-                                    key={s.id}
-                                    className={size?.id === s.id ? "active" : ""}
-                                    onClick={() => setSize(s)}
-                                >
-                                    {s.label} ({s.note})
-                                    {s.extra > 0 && ` +${s.extra.toLocaleString()}đ`}
-                                </button>
-                            ))}
+                            <div className="options-grid">
+                                {activeSizes.map((s) => (
+                                    <button
+                                        key={s.id}
+                                        className={`option-btn ${activeSize?.id === s.id ? "active" : ""}`}
+                                        onClick={() => setSize(s)}
+                                    >
+                                        <span className="label">
+                                            {s.label} ({s.note})
+                                        </span>
+                                        {s.extra > 0 && <span className="extra"> {` +${s.extra.toLocaleString()}đ`}</span>}
+                                    </button>
+                                ))}
+                            </div>
                         </div>
                     )}
-                    {toppings.length > 0 && (
-                        <div className="meal-detail-toppings">
+                    {activeToppings.length > 0 && (
+                        <div className="meal-options toppings">
                             <h3>Chọn topping</h3>
-                            {toppings.map((t) => (
-                                <label key={t.id}>
-                                    <input
-                                        type="checkbox"
-                                        checked={selectedTopping.some((x) => x.id === t.id)}
-                                        onChange={() => toggleToppings(t)}
-                                    />
-                                    {t.name} (+{t.price.toLocaleString()}đ)
-                                </label>
-                            ))}
+                            <div className="options-list">
+                                {activeToppings.map((t) => (
+                                    <label key={t.id} className="topping-item">
+                                        <div className="checkbox-wrapper">
+                                            <input
+                                                type="checkbox"
+                                                checked={activeTopping.some((x) => x.id === t.id)}
+                                                onChange={() => toggleToppings(t)}
+                                            />
+                                            <span>{t.name}</span>
+                                        </div>
+                                        <span className="price">(+{t.price.toLocaleString()}đ)</span>
+                                    </label>
+                                ))}
+                            </div>
                         </div>
                     )}
-                    {
-
-                    }
-                    <p className="meal-detail-price">{unitPrice.toLocaleString()} VND</p>
+                    <div className="meal-actions-bar">
+                        <p className="meal-detail-price">{(unitPrice*quantity).toLocaleString()} VND</p>
+                        <div className="action-controls">
+                            <div className="quantity-selector">
+                                <button onClick={() => setQuantity(q => Math.max(1, q - 1))}>-</button>
+                                <span>{quantity}</span>
+                                <button onClick={() => setQuantity(q => q + 1)}>+</button>
+                            </div>
+                            <button className="btn-add-cart">Thêm vào giỏ hàng</button>
+                        </div>
+                    </div>
                 </div>
             </div>
+            <div className="meal-detail-reviews">
+                <h2>Đánh Giá Của khách hàng</h2>
+                {reviews.length===0 && <p>Chưa có đánh giá nào cho món này</p>}
+                {reviews.map((review) => (
+                    <div key={review.id} className="meal-detail-review">
+                        <div className="meal-detail-review-head">
+                            <strong>{review.userName}</strong>
+                            <span>{new Date(review.createdAt).toLocaleString("vi-VN")}</span>
+                        </div>
+                        <div className="meal-detail-review-stars">
+                            <span>{review.rating.toFixed(1)}</span>
+                            {
+                                renderStar(review.rating)
+                            }
+                        </div>
+                        <p> {review.comment} </p>
+                    </div>
+                ))}
+            </div>
         </div>
+
     );
 }
 

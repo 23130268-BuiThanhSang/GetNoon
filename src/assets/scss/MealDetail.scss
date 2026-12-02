@@ -1,0 +1,368 @@
+@use "VariableGlobal" as *;
+
+.meal-detail {
+  max-width: 1100px;
+  margin: 40px auto 80px;
+  padding: 0 24px;
+  color: $textColor;
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 28px;
+    color: $textColorMuted;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $primaryColor;
+    }
+  }
+}
+
+.meal-detail-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 48px;
+}
+
+.meal-image-wrapper {
+  width: 46%;
+  position: sticky;
+  top: 94px;
+
+  .meal-detail-image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 14px;
+    display: block;
+    border: 1px solid #ececec;
+  }
+}
+
+.meal-detail-info {
+  flex: 1;
+  min-width: 0;
+
+  .meal-detail-category {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    //background-color: $backgroundColorSoft;
+    color: $textColor;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .meal-title {
+    font-size: 30px;
+    line-height: 1.25;
+    font-weight: 700;
+    margin: 0 0 12px 0;
+    color: $textColor;
+  }
+
+  .meal-rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+
+    .stars {
+      color: #f59e0b;
+      font-size: 14px;
+    }
+
+    .score {
+      font-weight: 600;
+      font-size: 15px;
+      color: $textColor;
+    }
+
+    .count {
+      color: $textColorMuted;
+      font-size: 14px;
+    }
+  }
+
+  .meal-description {
+    margin: 0 0 28px 0;
+    line-height: 1.65;
+    color: $textColorMuted;
+    font-size: 15px;
+  }
+}
+
+.meal-options {
+  margin-bottom: 24px;
+
+  h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 12px 0;
+    color: $textColor;
+  }
+}
+
+.options-grid {
+  display: flex;
+  gap: 12px;
+
+  .option-btn {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 12px 10px;
+    border: 1.5px solid #e5e7eb;
+    background-color: #fff;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+
+    .label {
+      font-size: 14px;
+      font-weight: 600;
+      color: $textColor;
+      text-align: center;
+    }
+
+    .extra {
+      font-size: 13px;
+      color: $textColorMuted;
+    }
+
+    &:hover {
+      border-color: #cbd5e1;
+      background-color: #f9fafb;
+    }
+
+    &.active {
+      border-color: $primaryColor;
+      background-color: $backgroundColorSoft;
+
+      .label {
+        color: $primaryColorDark;
+      }
+
+      .extra {
+        color: $primaryColor;
+        font-weight: 600;
+      }
+    }
+  }
+}
+
+.options-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+
+  .topping-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 12px;
+    background-color: #fff;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 10px;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+
+    &:hover {
+      border-color: #cbd5e1;
+      background-color: #f9fafb;
+    }
+
+    &:has(input:checked) {
+      background-color: $backgroundColorSoft;
+      border-color: $primaryColor;
+    }
+
+    .checkbox-wrapper {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+
+      input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        margin: 2px 0 0 0;
+        flex-shrink: 0;
+        cursor: pointer;
+        accent-color: $primaryColor;
+      }
+
+      span {
+        font-size: 14px;
+        line-height: 1.4;
+        color: $textColor;
+        word-break: break-word;
+      }
+    }
+
+    .price {
+      font-size: 13px;
+      font-weight: 600;
+      color: $primaryColorDark;
+      line-height: 1.4;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+  }
+}
+
+.meal-actions-bar {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid #ececec;
+
+  .meal-detail-price {
+    font-size: 26px;
+    font-weight: 700;
+    color: $primaryColorDark;
+    margin: 0 0 16px 0;
+  }
+
+  .action-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .quantity-selector {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 50px;
+      background-color: #fff;
+      height: 46px;
+      padding: 0 4px;
+
+      button {
+        width: 36px;
+        height: 36px;
+        border: none;
+        background: transparent;
+        border-radius: 6px;
+        font-size: 17px;
+        color: $textColor;
+        cursor: pointer;
+
+        &:hover {
+          background-color: #f3f4f6;
+        }
+      }
+
+      span {
+        width: 36px;
+        text-align: center;
+        font-size: 15px;
+        font-weight: 600;
+      }
+    }
+
+    .btn-add-cart {
+      flex: 1;
+      height: 46px;
+      background-color: $primaryColor;
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background-color: $primaryColorDark;
+      }
+    }
+  }
+}
+
+.meal-detail-reviews {
+  margin-top: 56px;
+  padding-top: 36px;
+  border-top: 1px solid #ececec;
+
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: $textColor;
+    margin: 0 0 20px 0;
+  }
+
+  > p {
+    color: $textColorMuted;
+    font-size: 14px;
+    margin: 0;
+  }
+
+  .meal-detail-review {
+    background-color: #fff;
+    border: 1px solid #ececec;
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    .meal-detail-review-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+
+      strong {
+        font-size: 15px;
+        font-weight: 600;
+        color: $textColor;
+      }
+
+      span {
+        font-size: 13px;
+        color: $textColorMuted;
+      }
+    }
+
+    .meal-detail-review-stars {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: #f59e0b;
+      margin-bottom: 10px;
+
+      span {
+        font-size: 14px;
+        font-weight: 600;
+        color: $textColor;
+      }
+
+      i {
+        font-size: 13px;
+      }
+    }
+
+    p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: $textColorMuted;
+    }
+  }
+}
