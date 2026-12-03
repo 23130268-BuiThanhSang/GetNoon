@@ -6,59 +6,8 @@
   box-sizing: border-box;
 }
 
-.meals_container {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-  margin-top: 30px;
-  padding-bottom: 40px;
-}
-
-.meals_text {
-  padding: 15px;
-}
-
 .name_filter {
   color: #166534;
-}
-
-.bt_cart {
-  padding: 8px 16px;
-  border-radius: 6px;
-  transition: background 0.2s;
-  background: #166534;
-  color: #fff;
-  margin-top: -10px;
-}
-
-.bt_cart:hover {
-  background: #14532d;
-}
-
-.meals_box {
-  border-radius: 10px;
-  overflow: hidden;
-  background-color: #fff;
-  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
-}
-
-.meals_box img {
-  width: 100%;
-  height: 370px;
-  object-fit: cover;
-}
-
-.last_group {
-  display: flex;
-  justify-content: space-between;
-}
-
-.meals_description {
-  min-height: 60px;
-}
-
-.price {
-  color: #f97316;
 }
 
 .meals_filter {
@@ -121,6 +70,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  margin-top: 30px;
 }
 
 .meals_pagination button {
@@ -132,11 +82,18 @@
   color: #166534;
   cursor: pointer;
   width: fit-content;
-  font-size: 22px;
+  font-size: 17px;
 }
 
 .meals_pagination button:hover {
   background: #dcfce7;
+}
+
+.featuredProduct {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
 }
 
 /*# sourceMappingURL=meals.css.map */

@@ -1,10 +1,10 @@
 import {useAppDispatch, useAppSelector} from "../redux/Hooks/hooks.tsx";
-import {Link} from "react-router-dom";
 import '../assets/scss/meals.css';
 import { useEffect, useMemo, useState } from "react";
 import type { Category } from "../redux/slices/CategoriesSlice.tsx";
 import { setCategories} from "../redux/slices/CategoriesSlice.tsx";
 import useAPI from "../redux/Hooks/useAPI.tsx";
+import MealCard from "../components/MealCard.tsx";
 
 function Meals() {
     const dispatch = useAppDispatch();
@@ -93,7 +93,7 @@ function Meals() {
 
     return (
         <div className="meals_body">
-            <h1>Thực đơn hôm nay</h1>
+            <h1>Danh sách món ăn</h1>
             <div className="meals_filter">
                 <div className="filter_content">
                     <p className="name_filter">Tìm kiếm</p>
@@ -113,7 +113,7 @@ function Meals() {
                 </div>
                 <div className="filter_content">
                     <p className="name_filter">Khoảng giá</p>
-                    <select className="meals_select" value="priceRange" onChange={(e) => setPriceRange(e.target.value)}>
+                    <select className="meals_select" value={priceRange} onChange={(e) => setPriceRange(e.target.value)}>
                         <option value="all">Tất cả mức giá</option>
                         <option value="under_50k">Dưới 50,000đ</option>
                         <option value="50k_75k">50,000 - 75,000đ</option>
@@ -137,29 +137,14 @@ function Meals() {
                     </div>
                 )}
             </div>
-            <div className="meals_container">
-                {filteredMeals.map((meal) => (
-                    <div className="meals_box" key={meal.id}>
-                        <img src={meal.image}/>
-                        <div className="meals_text">
-                            <h2>{meal.name}</h2>
-                            <div className="meals_description">
-                                <p>{meal.description}</p>
-                            </div>
-                            <p className="price">{meal.price.toLocaleString()} VND</p>
-                            <div className="last_group">
-                                <Link to={`/meals/${meal.id}`}>
-                                    Xem chi tiết
-                                </Link>
-                                <button className="bt_cart">Thêm vào giỏ hàng</button>
-                            </div>
-                        </div>
-                    </div>
+            <div className="featuredProduct">
+                {visibleMeals.map((meal) => (
+                    <MealCard key={meal.id} meal={meal}/>
                 ))}
             </div>
             {remainingCount > 0 && (
                 <div className="meals_pagination">
-                    <button type="button" onClick={() => setVisibleCount((prev) => prev + step_count)}>Xem thêm ({remainingCount} món)</button>
+                    <button type="button" onClick={() => setVisibleCount((prev) => prev + step_count)}>Xem thêm</button>
                 </div>
             )}
         </div>
