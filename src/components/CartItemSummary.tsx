@@ -25,24 +25,28 @@ function CartItemSummary() {
                             />
 
                             <div className="cart__summary-info">
-                                <h4>{item.meal.name}</h4>
+                                <div className="cart__summary-details">
+                                    <h4>{item.meal.name}</h4>
 
-                                {item.size.length > 0 && (
-                                    <p className="cart__summary-size">
-                                        Size: {item.size.join(", ")}
-                                    </p>
-                                )}
+                                    {item.size.length > 0 && (
+                                        <p className="cart__summary-size">
+                                            Size: {item.size.join(", ")}
+                                        </p>
+                                    )}
 
-                                {item.topping.length > 0 && (
-                                    <p className="cart__summary-toppings">
-                                        Topping: {item.topping.join(", ")}
-                                    </p>
-                                )}
+                                    {item.topping.length > 0 && (
+                                        <p className="cart__summary-toppings">
+                                            Topping: {item.topping.join(", ")}
+                                        </p>
+                                    )}
+                                </div>
 
-                                <span>Số phần: {item.quantity}</span>
-                                <strong>
-                                    {(item.meal.price * item.quantity).toLocaleString("vi-VN")} VND
-                                </strong>
+                                <div className="cart__summary-meta">
+                                    <span>Số phần: {item.quantity}</span>
+                                    <strong>
+                                        {(item.meal.price * item.quantity).toLocaleString("vi-VN")} VND
+                                    </strong>
+                                </div>
                             </div>
                         </div>
                     ))}
