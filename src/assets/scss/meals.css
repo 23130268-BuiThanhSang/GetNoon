@@ -6,20 +6,55 @@
   box-sizing: border-box;
 }
 
+.meals_body h1 {
+  margin-left: 10px;
+}
+
 .name_filter {
   color: #166534;
+  padding-left: 5px;
 }
 
 .meals_filter {
-  min-height: 160px;
+  min-height: 100px;
   background-color: #F7F7F7;
-  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
   border-radius: 10px;
   margin-top: 25px;
-  display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   padding: 15px;
   gap: 15px;
+}
+
+.meals_container {
+  display: flex;
+  gap: 20px;
+}
+
+.search_group {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.title_filter {
+  font-weight: bold;
+  font-size: 20px;
+  margin-left: 5px;
+}
+
+.filter_left {
+  background-color: #F7F7F7;
+  min-width: 300px;
+  height: 270px;
+  border-radius: 10px;
+  margin-top: 30px;
+  padding: 15px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.space_filter {
+  margin-top: 20px;
 }
 
 .filter_content {
@@ -33,6 +68,8 @@
   border: none;
   outline: none;
   padding: 5px;
+  min-width: 800px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .meals_select {
@@ -41,6 +78,17 @@
   border: none;
   outline: none;
   padding: 5px;
+  min-width: 300px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.meals_select_left {
+  margin-top: -10px;
+  border-radius: 7px;
+  border: none;
+  outline: none;
+  padding: 5px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .filter_actions {
@@ -60,6 +108,8 @@
   border: none;
   cursor: pointer;
   width: fit-content;
+  font-size: 12px;
+  margin-top: 18px;
 }
 
 .btn_clear_filter:hover {
@@ -83,6 +133,7 @@
   cursor: pointer;
   width: fit-content;
   font-size: 17px;
+  margin-left: 330px;
 }
 
 .meals_pagination button:hover {
@@ -94,6 +145,17 @@
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 20px;
+}
+
+.meals_empty_text {
+  width: 100%;
+  min-height: 260px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-size: 18px;
+  margin-top: 40px;
 }
 
 /*# sourceMappingURL=meals.css.map */

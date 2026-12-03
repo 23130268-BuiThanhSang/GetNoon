@@ -4,10 +4,11 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px;
+  padding: 30px;
   width: 100%;
   min-height: 150px;
-  background: #FFD36A;
+  background: $primaryColor;
+  color: $primaryColorLight;
 }
 
 .logo_footer {
@@ -21,7 +22,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  color: gray;
+  color: $primaryColorLight;;
   font-size: 27px;
   font-weight: bold;
 }
