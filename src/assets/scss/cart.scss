@@ -1,7 +1,9 @@
 @use "VariableGlobal" as *;
+
 .titlebox {
   border-bottom: 3px solid $primaryColor;
 }
+
 .cart {
   width: 85%;
   max-width: 1200px;
@@ -82,8 +84,15 @@
 
     &-item {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed $borderColor;
+
+      &:last-child {
+        padding-bottom: 0;
+        border-bottom: none;
+      }
     }
 
     &-image {
@@ -96,14 +105,33 @@
 
     &-info {
       display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    &-details {
+      display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
       min-width: 0;
 
       h4 {
         margin: 0;
         font-size: 14px;
+        line-height: 1.3;
       }
+    }
+
+    &-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+      gap: 4px;
+      flex-shrink: 0;
 
       span {
         color: $textColorMuted;
@@ -112,7 +140,22 @@
 
       strong {
         font-size: 13px;
+        white-space: nowrap;
       }
+    }
+
+    &-size,
+    &-toppings {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.35;
+      color: $textColorMuted;
+      word-break: break-word;
+    }
+
+    &-size {
+      font-weight: 500;
+      color: $textColor;
     }
 
     &-total {
@@ -198,12 +241,20 @@
   }
 
   &__name {
-    margin: 0 0 7px;
+    margin: 0 0 5px;
     font-size: 17px;
   }
 
+  &__size,
+  &__toppings {
+    margin: 0 0 4px;
+    font-size: 13px;
+    line-height: 1.35;
+    color: $textColorMuted;
+  }
+
   &__price {
-    margin: 0;
+    margin: 4px 0 0;
     color: $textColorMuted;
     font-size: 14px;
     font-weight: 600;

@@ -23,6 +23,8 @@ function Cart() {
             dispatch(addToCart({
                 cartItemId: crypto.randomUUID(),
                 meal: testMeal,
+                size: ["Bự"],
+                topping: ["Chuối"],
                 quantity: 2,
                 selected: true
             }));
