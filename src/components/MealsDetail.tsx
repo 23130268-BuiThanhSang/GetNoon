@@ -1,5 +1,5 @@
 import {useAppSelector} from "../redux/Hooks/hooks.tsx";
-import {useEffect, useState} from "react";
+import { useEffect, useState, type SubmitEvent } from "react";
 // import {Link, useParams} from "react-router-dom";
 import "../assets/scss/MealDetail.css";
 import {useParams} from "react-router-dom";
@@ -254,9 +254,38 @@ function MealDetail() {
             <div className="meal-detail-reviews">
                 <h2>Đánh Giá Của khách hàng</h2>
                 <form className="review-form" onSubmit={handleSubmit}>
-
+                    <h3> Viết đánh giá của bạn</h3>
+                    <div className="review-form-star">
+                        <span>Đánh giá:</span>
+                        {[1,2,3,4,5].map((star) =>(
+                            <button key={star} type="button" className="review-star-button" onClick={()=>setRating(star)} onMouseEnter={()=>setHoverRating(star)} onMouseLeave={()=>setHoverRating(0)}>
+                                <i className={star<=(hoverRating||rating) ? "fa-solid fa-star" : "fa-regular fa-star"}></i>
+                            </button>
+                            ))}
+                        <span className="review-star-text">{rating}/5</span>
+                    </div>
+                        <input type="text" className="review-input" placeholder="Nhập tên của bạn ..." value={userName} onChange={(e) => setUserName(e.target.value)} disabled={submitting} />
+                        <textarea className="review-textarea" rows={3} placeholder="chia sẻ cảm nhận của bạn về món ăn ..." value ={comment} onChange={(e) => setComment(e.target.value)} disabled={submitting} />
+                    {reviewError && <p className="review-error">{reviewError}</p>}
+                    <button type="submit" className="review-submit-button" disabled={submitting}>
+                        {submitting ? "Đang gửi ...": "Gửi đánh giá"}
+                    </button>
                 </form>
-                {reviews.length===0 && <p>Chưa có đánh giá nào cho món này</p>}
+                {reviews.length > 0 && (
+                    <div className="review-filters">
+                        <button type="button" className={`review-filter-button ${filterStar===null ? "active": ""}`} onClick={()=>setFilterStar(null)}>tất cả {reviews.length}</button>
+                        {
+                            [5,4,3,2,1].map((star) =>{
+                                const count = reviews.filter((r) => Math.round(r.rating) === star).length;
+                                return (
+                                    <button key={star} type="button" className={`review-filter-button ${filterStar===null ? "active": ""}`} onClick={()=>setFilterStar(star)}> {star} sao ({count})</button>
+                                );
+                            })
+                        }
+                    </div>
+                )}
+                {filteredReviews.length===0 && (
+                    <p>{ reviews.length===0?"Chưa có đánh giá nào" :`chưa có đánh giá ${filterStar}`}</p>) }
                 {reviews.map((review) => (
                     <div key={review.id} className="meal-detail-review">
                         <div className="meal-detail-review-head">
