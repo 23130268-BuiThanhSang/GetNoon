@@ -1,5 +1,5 @@
 import {useAppSelector} from "../redux/Hooks/hooks.tsx";
-import {useEffect, useState} from "react";
+import {useEffect, useRef, useState} from "react";
 // import {Link, useParams} from "react-router-dom";
 import "../assets/scss/MealDetail.css";
 import {useParams} from "react-router-dom";
@@ -43,6 +43,8 @@ function MealDetail() {
     const [quantity, setQuantity] = useState(1);
 
     const dispatch = useAppDispatch();
+    const [showAddedToast, setShowAddedToast] = useState(false);
+    const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
     const handleAddToCart = () => {
         dispatch(addToCart({
             cartItemId: crypto.randomUUID(),
@@ -52,7 +54,23 @@ function MealDetail() {
             quantity: quantity,
             selected: true
         }));
+        setShowAddedToast(true);
+
+        if (toastTimer.current) {
+            clearTimeout(toastTimer.current);
+        }
+
+        toastTimer.current = setTimeout(() => {
+            setShowAddedToast(false);
+        }, 2500);
     };
+    useEffect(() => {
+        return () => {
+            if (toastTimer.current) {
+                clearTimeout(toastTimer.current);
+            }
+        };
+    }, []);
 
     useEffect(() => {
         if(!meal?.sizeIds?.length) {
@@ -147,7 +165,15 @@ function MealDetail() {
             {/*    <i className="fa-solid fa-arrow-left"></i>*/}
             {/*    Quay lại thực đơn*/}
             {/*</Link>*/}
-
+            {showAddedToast && (
+                <div className="cart-toast" role="status">
+                    <i className="fa-solid fa-circle-check"></i>
+                    <div>
+                        <strong>Thêm thành công!</strong>
+                        <p>Vào giỏ hàng để tiến hành thanh toán.</p>
+                    </div>
+                </div>
+            )}
             <div className="meal-detail-body">
                 <div className="meal-image-wrapper">
                     <img className="meal-detail-image" src={meal.image} alt={meal.name} />
