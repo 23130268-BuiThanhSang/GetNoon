@@ -8,7 +8,7 @@ function CartItemSummary() {
     const getUnitPrice = (item: typeof cartItems[number]) => {
         const sizePrice = item.size?.extra ?? 0;
 
-        const toppingPrice = item.topping.reduce(
+        const toppingPrice = (item.topping ?? []).reduce(
             (total, topping) => total + topping.price,
             0
         );
@@ -47,7 +47,7 @@ function CartItemSummary() {
                                         </p>
                                     )}
 
-                                    {item.topping.length > 0 && (
+                                    {(item.topping?.length ?? 0) > 0 && (
                                         <p className="cart-item__option">
                                             {item.topping.map((topping, index) => (
                                                 <span key={topping.id}>
