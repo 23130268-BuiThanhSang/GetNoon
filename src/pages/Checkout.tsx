@@ -69,37 +69,37 @@ function Checkout() {
             <div className="checkout__left">
 
                 <section className="checkout__section">
-                    <h2>Note for the Cook</h2>
+                    <h2>Ghi chú thêm</h2>
                     <p className="checkout__description">
-                        Any special requests for preparing your meals?
+                        Ghi chú cho đầu bếp
                     </p>
 
                     <textarea
                         className="checkout__note"
                         value={note}
                         onChange={(e) => setNote(e.target.value)}
-                        placeholder="Example: Less spicy, no onions..."
+                        placeholder="..."
                         rows={4}
                     />
                 </section>
 
                 <section className="checkout__section">
-                    <h2>Delivery Information</h2>
+                    <h2>Thông tin giao hàng</h2>
 
                     <div className="checkout__fields">
                         <div className="checkout__field">
-                            <label htmlFor="customerName">Full Name</label>
+                            <label htmlFor="customerName">Tên người nhận</label>
                             <input
                                 id="customerName"
                                 type="text"
                                 value={customerName}
                                 onChange={(e) => setCustomerName(e.target.value)}
-                                placeholder="Enter your name"
+                                placeholder="Nhập tên người nhận"
                             />
                         </div>
 
                         <div className="checkout__field">
-                            <label htmlFor="phone">Phone Number</label>
+                            <label htmlFor="phone">Số điện thoại</label>
                             <input
                                 id="phone"
                                 type="tel"
@@ -110,7 +110,7 @@ function Checkout() {
                         </div>
 
                         <div className="checkout__field">
-                            <label htmlFor="address">Delivery Address</label>
+                            <label htmlFor="address">Địa chỉ</label>
                             <input
                                 id="address"
                                 type="text"
@@ -121,7 +121,7 @@ function Checkout() {
                         </div>
 
                         <div className="checkout__field">
-                            <label>Delivery Date</label>
+                            <label>Ngày giao</label>
                             <label className="checkout__date-option">
                                 <input
                                     type="radio"
@@ -150,12 +150,12 @@ function Checkout() {
 
             <aside className="checkout__right">
                 <section className="checkout__section">
-                    <h2>Order Details</h2>
+                    <h2>Tóm tắt đơn hàng</h2>
                     <CartItemSummary />
                 </section>
 
                 <section className="checkout__section">
-                    <h2>Payment Method</h2>
+                    <h2>Phương thức thanh toán</h2>
 
                     <label className="checkout__payment-option">
                         <input
@@ -165,7 +165,7 @@ function Checkout() {
                             checked={paymentMethod === "COD"}
                             onChange={(e) => setPaymentMethod(e.target.value)}
                         />
-                        Cash on Delivery (COD)
+                        Tiền mặt (COD)
                     </label>
 
                     <label className="checkout__payment-option">
@@ -176,7 +176,7 @@ function Checkout() {
                             checked={paymentMethod === "Bank Transfer"}
                             onChange={(e) => setPaymentMethod(e.target.value)}
                         />
-                        Bank Transfer
+                        Chuyển khoản ngân hàng
                     </label>
                 </section>
 
@@ -189,14 +189,14 @@ function Checkout() {
                 </button>
 
                 <section className="checkout__static-info">
-                    <h3>Ordering & Delivery Information</h3>
+                    <h3>Thông tin Đặt hàng & Giao hàng</h3>
                     <p>
-                        Please double-check your delivery information
-                        before confirming your order.
+                        Vui lòng kiểm tra kỹ thông tin giao hàng
+                        trước khi xác nhận đơn hàng của bạn.
                     </p>
                     <p>
-                        Make sure your phone number is available
-                        so the delivery staff can contact you.
+                        Hãy đảm bảo số điện thoại của bạn luôn liên lạc được
+                        để nhân viên giao hàng có thể liên hệ với bạn.
                     </p>
                 </section>
             </aside>
