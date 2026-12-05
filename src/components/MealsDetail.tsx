@@ -3,7 +3,8 @@ import {useEffect, useState} from "react";
 // import {Link, useParams} from "react-router-dom";
 import "../assets/scss/MealDetail.css";
 import {useParams} from "react-router-dom";
-
+import { useAppDispatch } from "../redux/Hooks/hooks.tsx";
+import { addToCart } from "../redux/slices/cartSlice";
 
 
 
@@ -41,6 +42,17 @@ function MealDetail() {
     const [reviews, setReviews] = useState<Review[]>([]);
     const [quantity, setQuantity] = useState(1);
 
+    const dispatch = useAppDispatch();
+    const handleAddToCart = () => {
+        dispatch(addToCart({
+            cartItemId: crypto.randomUUID(),
+            meal: meal,
+            size: activeSize,
+            topping: activeTopping,
+            quantity: quantity,
+            selected: true
+        }));
+    };
 
     useEffect(() => {
         if(!meal?.sizeIds?.length) {
@@ -199,7 +211,12 @@ function MealDetail() {
                                 <span>{quantity}</span>
                                 <button onClick={() => setQuantity(q => q + 1)}>+</button>
                             </div>
-                            <button className="btn-add-cart">Thêm vào giỏ hàng</button>
+                            <button
+                                className="btn-add-cart"
+                                onClick={handleAddToCart}
+                            >
+                                Thêm vào giỏ hàng
+                            </button>
                         </div>
                     </div>
                 </div>
