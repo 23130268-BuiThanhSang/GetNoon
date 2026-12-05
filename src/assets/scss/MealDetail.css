@@ -320,4 +320,45 @@
   color: #6b5b4b;
 }
 
+.cart-toast {
+  position: fixed;
+  top: 85px;
+  right: 25px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  background: white;
+  border: 1px solid #16a34a;
+  border-left: 5px solid #16a34a;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  animation: toastAppear 0.25s ease-out;
+}
+.cart-toast i {
+  color: #16a34a;
+  font-size: 24px;
+}
+.cart-toast strong {
+  font-size: 14px;
+  color: #2d2013;
+}
+.cart-toast p {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: #6b5b4b;
+}
+
+@keyframes toastAppear {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
 /*# sourceMappingURL=MealDetail.css.map */

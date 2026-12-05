@@ -4,12 +4,23 @@ import type { Meal } from "./mealSlice.tsx";
 export type CartItem = {
     cartItemId: string;
     meal: Meal;
-    size: string[];
-    topping: string[];
+    size: CartSize | null;
+    topping: CartTopping[];
     quantity: number;
     selected: boolean;
 };
+export type CartSize = {
+    id: number;
+    label: string;
+    extra: number;
+    note: string;
+};
 
+export type CartTopping = {
+    id: number;
+    name: string;
+    price: number;
+};
 const loadCart = (): CartItem[] => {
     try {
         const savedCart = localStorage.getItem("cart");
