@@ -4,31 +4,51 @@
   width: 100%;
   min-height: 600px;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
 }
 
 .profile_group{
   display: flex;
-  width: 95%;
-  min-height: 550px;
-  border-radius: 10px;
+  width: 70%;
+  min-height: 400px;
   overflow: hidden;
+  margin-bottom: 30px;
+  gap: 20px;
+}
+
+.top_profile {
+  width: 70%;
+  min-height: 150px;
+  border-radius: 10px;
+  background: #FFD36A;
+  margin-top: 30px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  color: black;
 }
 
 .left_profile {
   flex: 1;
   background-color: #FFD36A;
   padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .right_profile {
   flex: 3;
   background-color: #FFF9E2;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .avatar_image {
-  width: 120px;
+  width: 100px;
   height: auto;
   border-radius: 50%;
   padding: 10px;
@@ -36,24 +56,24 @@
 
 .avt_profile {
   display: flex;
+  align-items: center;
+  margin-left: 30px;
 }
 
 .avt_profile h2{
-  margin-top: 43px;
   margin-left: 10px;
 }
 
-.left_profile button{
+.top_profile button{
     padding: 8px 16px;
     border-radius: 6px;
     transition: background 0.2s;
     border: 1px solid $primaryColor;
     color: $primaryColor;
-    margin-top: 140px;
-    margin-left: 30px;
+    margin-right: 30px;
 }
 
-.left_profile button:hover{
+.top_profile button:hover{
   background: $primaryColorLight;
 }
 
@@ -62,14 +82,16 @@
 }
 
 .profile_option {
-  margin: 10px;
   color: black;
   font-size: 20px;
   display: flex;
+  margin-top: 20px;
 }
 
 .profile_option p {
-  margin-left: 20px;
+  margin-left: 10px;
+  font-size: 20px;
+  margin-top: 2px;
 }
 
 .profile_option i {
@@ -107,13 +129,14 @@
 
 .update_group button {
   height: 30px;
-  width: 100px;
+  width: 80px;
   border-radius: 10px;
   margin-left: 20px;
   margin-top: 3px;
   background-color: #FFD36A;
   color: black;
   border: none;
+  font-size: 13px;
 }
 
 .update_group button:hover{
@@ -125,4 +148,8 @@
   overflow-y: auto;
   overflow-x: hidden;
   padding-right: 10px;
+}
+
+.profile_info{
+  margin-top: -35px;
 }

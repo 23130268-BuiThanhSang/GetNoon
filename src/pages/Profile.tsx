@@ -18,12 +18,17 @@ function Profile(){
 
     return (
         <div className="profile_container">
+            <div className="top_profile">
+                <div className="avt_profile">
+                    <img src={defaultAvatar} className="avatar_image"/>
+                    <h2>{currentUser.username}</h2>
+                </div>
+                <div>
+                    <button onClick={handleLogout}> Đăng xuất</button>
+                </div>
+            </div>
             <div className="profile_group">
                 <div className="left_profile">
-                    <div className="avt_profile">
-                        <img src={defaultAvatar} className="avatar_image"/>
-                        <h2>{currentUser.username}</h2>
-                    </div>
                     <div className="space"></div>
                     <div onClick={() => setActiveTab('info')} className={`profile_option ${activeTab === 'info' ? 'active' : ''}`}>
                         <i className="fa-solid fa-circle-user"></i>
@@ -37,13 +42,14 @@ function Profile(){
                         <i className="fa-solid fa-truck-fast"></i>
                         <p>Lịch sử mua hàng</p>
                     </div>
-                    <button onClick={handleLogout}> Đăng xuất</button>
                 </div>
                 <div className="right_profile">
                     {activeTab === 'info' && (
                         <div>
-                            <h2 className="profile_title">Thông tin tài khoản</h2>
-                            <p>Quản lý thông tin tài khoản cá nhân</p>
+                            <div className="profile_info">
+                                <h2 className="profile_title">Thông tin tài khoản</h2>
+                                <p>Quản lý thông tin tài khoản cá nhân</p>
+                            </div>
                             <div className="space_profile"></div>
                             <p>Tên tài khoản: {currentUser.username}</p>
                             <p>Số điện thoại: ••••••••••</p>
@@ -53,8 +59,10 @@ function Profile(){
 
                     {activeTab === 'update' && (
                         <div>
-                            <h2 className="profile_title">Cập nhật thông tin</h2>
-                            <p>Thay đổi hồ sơ tài khoản</p>
+                            <div className="profile_info">
+                                <h2 className="profile_title">Cập nhật thông tin</h2>
+                                <p>Thay đổi hồ sơ tài khoản</p>
+                            </div>
                             <div className="space_profile"></div>
                             <div className="update_group">
                                 <p>Tên tài khoản: {currentUser.username}</p>
