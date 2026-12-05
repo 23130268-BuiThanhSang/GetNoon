@@ -22,10 +22,21 @@ store.subscribe(() => {
     const currentCart = store.getState().cart;
     if (currentCart !== previousCart) {
         previousCart = currentCart;
-
         localStorage.setItem(
             "cart",
             JSON.stringify(currentCart.items)
+        );
+    }
+});
+
+let previousOrders = store.getState().orders;
+store.subscribe(() => {
+    const currentOrders = store.getState().orders;
+    if (currentOrders !== previousOrders) {
+        previousOrders = currentOrders;
+        localStorage.setItem(
+            "orderHistory",
+            JSON.stringify(currentOrders.items)
         );
     }
 });
