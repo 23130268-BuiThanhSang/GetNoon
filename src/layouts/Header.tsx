@@ -3,6 +3,7 @@ import logo from '../assets/Images/logo.png';
 import defaultAvatar from '../assets/Images/defaultavatar.jpg';
 import {Link} from "react-router-dom";
 import {useState} from "react";
+import {useAppSelector} from "../redux/Hooks/hooks.tsx";
 export function Header() {
     const [isLogIn, setIsLogin] = useState(() => {
         return localStorage.getItem('isLogin') === 'true';
@@ -14,6 +15,13 @@ export function Header() {
         setIsLogin(false);
         window.location.reload();
     }
+
+    const cartItems = useAppSelector((state) => state.cart.items);
+
+    const cartCount = cartItems.reduce(
+        (total, item) => total + item.quantity,
+        0
+    );
     return (
         <header className="header_container">
             <Link to="/" className="button_logo">
@@ -29,6 +37,12 @@ export function Header() {
             <nav className="navigation_profile">
                 <Link to="/cart" className="button_Cart">
                     <i className="fa-solid fa-cart-shopping"></i>
+
+                    {cartCount > 0 && (
+                        <span className="cart_badge">
+                        {cartCount > 99 ? "99+" : cartCount}
+                    </span>
+                    )}
                 </Link>
                 {isLogIn ? (
                     // <Link to="/Profile" className="button_profile">
