@@ -40,7 +40,13 @@ function MealDetail() {
     const[selectedTopping, setSelectedTopping] = useState<Topping[]>([]);
     const [reviews, setReviews] = useState<Review[]>([]);
     const [quantity, setQuantity] = useState(1);
-
+    const [userName, setUserName] = useState("");
+    const [rating, setRating] = useState(5);
+    const [hoverRating, setHoverRating] = useState(0);
+    const [comment, setComment] = useState("");
+    const [submitting, setSubmitting] = useState(false);
+    const [reviewError, setReviewError] = useState("");
+    const [filterStar, setFilterStar] = useState<number|null>(null);
 
     useEffect(() => {
         if(!meal?.sizeIds?.length) {
@@ -109,8 +115,49 @@ function MealDetail() {
 
     }, [mealId]);
 
+
+    const handleSubmit = async (e:SubmitEvent) => {
+        e.preventDefault();
+        if(mealId===undefined) return;
+        if(!userName.trim()){
+            setReviewError("Vui lòng nhập tên của bạn !");
+            return;
+        }
+        if (!comment.trim()){
+            setReviewError("Vui lòng nhập nội dung đánh giá!")
+        }
+        try {
+            setSubmitting(true);
+            setReviewError("");
+            const response = await fetch(`${API_URL}/reviews?`, {
+                method: "POST",
+                headers:{
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                     mealId,
+                    userId:0,
+                    userName,
+                    rating,
+                    comment: comment.trim(),
+                    createdAt: new Date().toISOString(),
+                }),
+
+            });
+            if (!response.ok) {
+                throw new Error("gửi đánh giá thất bại")
+            }
+        }catch{
+            setReviewError("Không thể gửi đánh giá vui lòng thử lại !")
+        }finally {
+            setSubmitting(false);
+        }
+    }
+
     const avgRating = reviews.length ? reviews.reduce((sum,r)=>sum+r.rating,0)/reviews.length:0;
 
+
+    const filteredReviews =filterStar === null ? reviews : reviews.filter((r) =>Math.round(r.rating)===filterStar);
 
     if (!meal) {
         return <h1>Meal not found</h1>;
@@ -206,6 +253,9 @@ function MealDetail() {
             </div>
             <div className="meal-detail-reviews">
                 <h2>Đánh Giá Của khách hàng</h2>
+                <form className="review-form" onSubmit={handleSubmit}>
+
+                </form>
                 {reviews.length===0 && <p>Chưa có đánh giá nào cho món này</p>}
                 {reviews.map((review) => (
                     <div key={review.id} className="meal-detail-review">
