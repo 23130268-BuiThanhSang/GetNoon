@@ -1,108 +1,67 @@
+import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import type { CartSize, CartTopping } from "./cartSlice";
 
-import { createSlice } from "@reduxjs/toolkit";
-import type { PayloadAction } from "@reduxjs/toolkit";
-
-type OrderItem = {
+export type OrderItem = {
     mealId: number;
     name: string;
     image: string;
     price: number;
     quantity: number;
+    size?: CartSize | null;
+    topping?: CartTopping[];
 };
 
-type Order = {
+export type Order = {
     id: string;
     items: OrderItem[];
     total: number;
     status: string;
     createdAt: string;
+
+    customer: {
+        name: string;
+        phone: string;
+        address: string;
+    };
+
+    deliveryDate: string;
+    note: string;
+    paymentMethod: string;
 };
 
-const fakeOrders: Order[] = [
-    {
-        id: "order-001",
-        items: [
-            {
-                mealId: 1,
-                name: "Classic Margherita Pizza",
-                image: "https://cdn.dummyjson.com/recipe-images/1.webp",
-                price: 85000,
-                quantity: 2
-            },
-            {
-                mealId: 2,
-                name: "Vegetarian Stir-Fry",
-                image: "https://cdn.dummyjson.com/recipe-images/2.webp",
-                price: 55000,
-                quantity: 1
-            }
-        ],
-        total: 225000,
-        status: "Completed",
-        createdAt: "2026-11-12T11:30:00"
-    },
-    {
-        id: "order-002",
-        items: [
-            {
-                mealId: 3,
-                name: "Chocolate Chip Cookies",
-                image: "https://cdn.dummyjson.com/recipe-images/3.webp",
-                price: 40000,
-                quantity: 3
-            }
-        ],
-        total: 120000,
-        status: "Completed",
-        createdAt: "2026-11-11T12:15:00"
-    },
-    {
-        id: "order-003",
-        items: [
-            {
-                mealId: 1,
-                name: "Classic Margherita Pizza",
-                image: "https://cdn.dummyjson.com/recipe-images/1.webp",
-                price: 85000,
-                quantity: 1
-            },
-            {
-                mealId: 3,
-                name: "Chocolate Chip Cookies",
-                image: "https://cdn.dummyjson.com/recipe-images/3.webp",
-                price: 40000,
-                quantity: 2
-            }
-        ],
-        total: 165000,
-        status: "Completed",
-        createdAt: "2026-11-10T18:45:00"
+type NewOrder = Omit<Order, "id" | "total" | "status" | "createdAt">;
+
+const loadOrders = (): Order[] => {
+    try {
+        const savedOrders = localStorage.getItem("orderHistory");
+
+        if (savedOrders) {
+            return JSON.parse(savedOrders) as Order[];
+        }
+    } catch (error) {
+        console.error("Failed to load orders:", error);
     }
-];
 
-const savedOrders = localStorage.getItem("orderHistory");
-
-const initialOrders: Order[] = savedOrders
-    ? JSON.parse(savedOrders)
-    : fakeOrders;
+    return [];
+};
 
 const orderSlice = createSlice({
     name: "orders",
     initialState: {
-        items: initialOrders
+        items: loadOrders()
     },
     reducers: {
-        addOrder: (state, action: PayloadAction<OrderItem[]>) => {
-            const items = action.payload;
+        addOrder: (state, action: PayloadAction<NewOrder>) => {
+            const items = action.payload.items;
 
             const newOrder: Order = {
-                id: Date.now().toString(),
-                items: items,
+                ...action.payload,
+                id: crypto.randomUUID(),
                 total: items.reduce(
                     (sum, item) => sum + item.price * item.quantity,
                     0
                 ),
-                status: "Completed",
+                status: "Pending",
                 createdAt: new Date().toISOString()
             };
 

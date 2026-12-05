@@ -83,7 +83,7 @@ function Profile(){
                         <div>
                             <div className="profile_info">
                                 <h2 className="profile_title">Lịch sử mua hàng</h2>
-                                <p>Theo dõi tiến độ đơn hàng của bạn</p>
+                                {/*<p>Theo dõi tiến độ đơn hàng của bạn</p>*/}
                             </div>
                             <div className="profile_history">
                                 <OrderHistory />

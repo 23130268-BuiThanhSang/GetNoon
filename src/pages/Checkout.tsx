@@ -1,10 +1,64 @@
 import { useState } from "react";
 import CartItemSummary from "../components/CartItemSummary";
 import "../assets/scss/checkout.css";
+import { useAppSelector } from "../redux/Hooks/hooks";
+import { useAppDispatch } from "../redux/Hooks/hooks";
+import { addOrder } from "../redux/slices/orderSlice";
+import { clearSelectedItems } from "../redux/slices/cartSlice";
+import { useNavigate } from "react-router-dom";
 function Checkout() {
     const [note, setNote] = useState("");
     const [paymentMethod, setPaymentMethod] = useState("COD");
+    const [customerName, setCustomerName] = useState("");
+    const [phone, setPhone] = useState("");
+    const [address, setAddress] = useState("");
+    const [deliveryDate, setDeliveryDate] = useState("Today");
+    const selectedItems = useAppSelector((state) =>
+        state.cart.items.filter((item) => item.selected)
+    );
+    const orderItems = selectedItems.map((item) => {
+        const sizePrice = item.size?.extra ?? 0;
 
+        const toppingPrice = item.topping.reduce(
+            (total, topping) => total + topping.price,
+            0
+        );
+
+        return {
+            mealId: item.meal.id,
+            name: item.meal.name,
+            image: item.meal.image,
+            price: item.meal.price + sizePrice + toppingPrice,
+            quantity: item.quantity,
+            size: item.size,
+            topping: item.topping
+        };
+    });
+    const dispatch = useAppDispatch();
+    const navigate = useNavigate();
+    const handleConfirmOrder = () => {
+        if (selectedItems.length === 0) {
+            alert("Your cart is empty!");
+            return;
+        }
+        if (!customerName.trim() || !phone.trim() || !address.trim()) {
+            alert("Please fill in all delivery information!");
+            return;
+        }
+        dispatch(addOrder({
+            items: orderItems,
+            customer: {
+                name: customerName.trim(),
+                phone: phone.trim(),
+                address: address.trim()
+            },
+            deliveryDate,
+            note,
+            paymentMethod
+        }));
+        dispatch(clearSelectedItems());
+        navigate("/profile");
+    };
     return (
         <div className="main_container">
             <br/>
@@ -15,70 +69,79 @@ function Checkout() {
             <div className="checkout__left">
 
                 <section className="checkout__section">
-                    <h2>Note for the Cook</h2>
+                    <h2>Ghi chú thêm</h2>
                     <p className="checkout__description">
-                        Any special requests for preparing your meals?
+                        Ghi chú cho đầu bếp
                     </p>
 
                     <textarea
                         className="checkout__note"
                         value={note}
                         onChange={(e) => setNote(e.target.value)}
-                        placeholder="Example: Less spicy, no onions..."
+                        placeholder="..."
                         rows={4}
                     />
                 </section>
 
                 <section className="checkout__section">
-                    <h2>Delivery Information</h2>
+                    <h2>Thông tin giao hàng</h2>
 
                     <div className="checkout__fields">
                         <div className="checkout__field">
-                            <label htmlFor="customerName">Full Name</label>
+                            <label htmlFor="customerName">Tên người nhận</label>
                             <input
                                 id="customerName"
                                 type="text"
-                                placeholder="Enter your name"
+                                value={customerName}
+                                onChange={(e) => setCustomerName(e.target.value)}
+                                placeholder="Nhập tên người nhận"
                             />
                         </div>
 
                         <div className="checkout__field">
-                            <label htmlFor="phone">Phone Number</label>
+                            <label htmlFor="phone">Số điện thoại</label>
                             <input
                                 id="phone"
                                 type="tel"
-                                placeholder="Enter your phone number"
+                                value={phone}
+                                onChange={(e) => setPhone(e.target.value)}
+                                placeholder="Nhập số điện thoại"
                             />
                         </div>
 
                         <div className="checkout__field">
-                            <label htmlFor="address">Delivery Address</label>
+                            <label htmlFor="address">Địa chỉ</label>
                             <input
                                 id="address"
                                 type="text"
-                                placeholder="Enter your delivery address"
+                                value={address}
+                                onChange={(e) => setAddress(e.target.value)}
+                                placeholder="Nhập địa chỉ giao"
                             />
                         </div>
 
                         <div className="checkout__field">
-                            <label>Delivery Date</label>
+                            <label>Ngày giao</label>
                             <label className="checkout__date-option">
                                 <input
                                     type="radio"
                                     name="deliveryDate"
                                     value="Today"
+                                    checked={deliveryDate === "Today"}
                                     defaultChecked
+                                    onChange={(e) => setDeliveryDate(e.target.value)}
                                 />
-                                Today
+                                Hôm nay
                             </label>
-
                             <label className="checkout__date-option">
                                 <input
                                     type="radio"
                                     name="deliveryDate"
                                     value="Tomorrow"
+                                    checked={deliveryDate === "Tomorrow"}
+                                    onChange={(e) => setDeliveryDate(e.target.value)}
                                 />
-                                Tomorrow
+                                Trưa mai
                             </label>
                         </div>
                     </div>
@@ -87,12 +150,12 @@ function Checkout() {
 
             <aside className="checkout__right">
                 <section className="checkout__section">
-                    <h2>Order Details</h2>
+                    <h2>Tóm tắt đơn hàng</h2>
                     <CartItemSummary />
                 </section>
 
                 <section className="checkout__section">
-                    <h2>Payment Method</h2>
+                    <h2>Phương thức thanh toán</h2>
 
                     <label className="checkout__payment-option">
                         <input
@@ -102,7 +165,7 @@ function Checkout() {
                             checked={paymentMethod === "COD"}
                             onChange={(e) => setPaymentMethod(e.target.value)}
                         />
-                        Cash on Delivery (COD)
+                        Tiền mặt (COD)
                     </label>
 
                     <label className="checkout__payment-option">
@@ -113,26 +176,27 @@ function Checkout() {
                             checked={paymentMethod === "Bank Transfer"}
                             onChange={(e) => setPaymentMethod(e.target.value)}
                         />
-                        Bank Transfer
+                        Chuyển khoản ngân hàng
                     </label>
                 </section>
 
                 <button
                     className="checkout__confirm"
                     type="button"
+                    onClick={handleConfirmOrder}
                 >
-                    Confirm Order
+                    Xác nhận thanh toán
                 </button>
 
                 <section className="checkout__static-info">
-                    <h3>Ordering & Delivery Information</h3>
+                    <h3>Thông tin Đặt hàng & Giao hàng</h3>
                     <p>
-                        Please double-check your delivery information
-                        before confirming your order.
+                        Vui lòng kiểm tra kỹ thông tin giao hàng
+                        trước khi xác nhận đơn hàng của bạn.
                     </p>
                     <p>
-                        Make sure your phone number is available
-                        so the delivery staff can contact you.
+                        Hãy đảm bảo số điện thoại của bạn luôn liên lạc được
+                        để nhân viên giao hàng có thể liên hệ với bạn.
                     </p>
                 </section>
             </aside>
