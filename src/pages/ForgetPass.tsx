@@ -27,7 +27,7 @@ export default function ForgetPass() {
         }
         users[userIndex].password = newPassword;
         localStorage.setItem('fake_users', JSON.stringify(users));
-        setMessage("Đặt lại mật khẩu thành công! Vui lòng đăng nhập lại.");
+        setMessage("Đặt lại mật khẩu thành công!");
         setIsError(false);
         setTimeout(() => {
             navigate('/login');

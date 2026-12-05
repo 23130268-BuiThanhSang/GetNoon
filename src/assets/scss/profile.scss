@@ -15,36 +15,39 @@
   min-height: 400px;
   overflow: hidden;
   margin-bottom: 30px;
-  gap: 20px;
+  gap: 15px;
 }
 
 .top_profile {
   width: 70%;
   min-height: 150px;
   border-radius: 10px;
-  background: #FFD36A;
+  background: $primaryColor;
   margin-top: 30px;
-  margin-bottom: 20px;
+  margin-bottom: 15px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  color: black;
+  color: #FFFFFF;
 }
 
 .left_profile {
   flex: 1;
-  background-color: #FFD36A;
+  background-color: $primaryColor;
   padding: 20px;
   border-radius: 10px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  color: #FFFFFF;
 }
 
 .right_profile {
   flex: 3;
-  background-color: #FFF9E2;
+  background-color: #F4FAF5;;
+  border: 1px solid #D3E7D7;
   border-radius: 10px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  color: #1E2921;
 }
 
 .avatar_image {
@@ -71,10 +74,12 @@
     border: 1px solid $primaryColor;
     color: $primaryColor;
     margin-right: 30px;
+  min-width: 120px;
 }
 
 .top_profile button:hover{
   background: $primaryColorLight;
+  font-weight: 700;
 }
 
 .space{
@@ -82,10 +87,11 @@
 }
 
 .profile_option {
-  color: black;
+  color: rgba(255, 255, 255, 0.9);
   font-size: 20px;
   display: flex;
   margin-top: 20px;
+  cursor: pointer;
 }
 
 .profile_option p {
@@ -103,6 +109,7 @@
 .profile_option.active{
   font-weight: bold;
   font-size: 22px;
+  color: $accentColorLight;
 }
 
 .right_profile{
@@ -115,6 +122,8 @@
 }
 
 .profile_title {
+  color: black;
+  font-weight: 700;
   margin-top: 40px;
   margin-left: 10px;
 }
@@ -130,7 +139,7 @@
 .update_group button {
   height: 30px;
   width: 80px;
-  border-radius: 10px;
+  border-radius: 7px;
   margin-left: 20px;
   margin-top: 3px;
   background-color: #FFD36A;
@@ -152,4 +161,8 @@
 
 .profile_info{
   margin-top: -35px;
+}
+
+.profile_info p {
+  font-size: 17px;
 }

@@ -1,3 +1,5 @@
+@use "VariableGlobal" as *;
+
 .login_container{
   display: flex;
   justify-content: center;
@@ -60,14 +62,14 @@
   outline: none;
   cursor: pointer;
   border-radius: 10px;
-  background-color: #5AC444;
+  background-color: #1D8746;
   color: white;
   padding: 10px;
   font-size: 20px;
 }
 
 .left_content button:hover{
-  background-color: #6CEB52;
+  font-weight: 700;
 }
 
 .login_right {
@@ -76,7 +78,7 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background-color: #54B840;
+  background-color: #1D8746;
 }
 
 .login_right p{
@@ -99,7 +101,7 @@
 }
 
 .right_content h2{
-  color: #FFFC3E;
+  color: #FFC053;
   font-size: 40px;
 }
 
@@ -112,11 +114,12 @@ a{
 }
 
 .green_bg{
-  color: #FFFC3E !important;
+  color: #FFC053 !important;
 }
 
 .white_bg{
   color: #54B840;
+  font-weight: bold;
 }
 
 .form_message {

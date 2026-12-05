@@ -42,6 +42,9 @@ export function Header() {
                     </>
                 ) : (
                     <>
+                        {/*<Link to="/Login" className="button_profile">*/}
+                        {/*    <img src={defaultAvatar} alt="avatar" className="avatar_image"/>*/}
+                        {/*</Link>*/}
                         <Link to="/Login" className="button_login">Đăng Nhập</Link>
                         <Link to="/Register" className="button_register"> Đăng Ký</Link>
                     </>
