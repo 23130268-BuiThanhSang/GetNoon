@@ -1,0 +1,46 @@
+.order-detail__readonly {
+  width: 100%;
+  min-height: 90px;
+  padding: 12px;
+  background-color: #fffbf5;
+  border: 1px solid #f1e7da;
+  border-radius: 8px;
+  color: #2d2013;
+  white-space: pre-wrap;
+}
+.order-detail__value {
+  margin: 6px 0;
+  padding: 10px 12px;
+  background-color: #fffbf5;
+  border: 1px solid #f1e7da;
+  border-radius: 8px;
+  color: #2d2013;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.order-detail__items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.order-detail__cancel-btn {
+  padding: 10px 20px;
+  border: 1px solid #dc2626;
+  border-radius: 8px;
+  background-color: white;
+  color: #dc2626;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.order-detail__cancel-btn:hover {
+  background-color: #dc2626;
+  color: white;
+}
+.order-detail__cancel-btn:active {
+  transform: scale(0.97);
+}
+
+/*# sourceMappingURL=OrderDetail.css.map */
