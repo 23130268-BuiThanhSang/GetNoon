@@ -6,6 +6,7 @@ import "../assets/scss/MealDetail.css";
 import {useParams} from "react-router-dom";
 import { useAppDispatch } from "../redux/Hooks/hooks.tsx";
 import { addToCart } from "../redux/slices/cartSlice";
+import "../assets/scss/Review.css";
 
 
 
@@ -156,12 +157,13 @@ function MealDetail() {
             return;
         }
         if (!comment.trim()){
-            setReviewError("Vui lòng nhập nội dung đánh giá!")
+            setReviewError("Vui lòng nhập nội dung đánh giá!");
+            return;
         }
         try {
             setSubmitting(true);
             setReviewError("");
-            const response = await fetch(`${API_URL}/reviews?`, {
+            const response = await fetch(`${API_URL}/reviews`, {
                 method: "POST",
                 headers:{
                     "Content-Type": "application/json",
@@ -318,12 +320,12 @@ function MealDetail() {
                 </form>
                 {reviews.length > 0 && (
                     <div className="review-filters">
-                        <button type="button" className={`review-filter-button ${filterStar===null ? "active": ""}`} onClick={()=>setFilterStar(null)}>tất cả {reviews.length}</button>
+                        <button type="button" className={`review-filter-button ${filterStar===null ? "active": ""}`} onClick={()=>setFilterStar(null)}>tất cả ({reviews.length})</button>
                         {
                             [5,4,3,2,1].map((star) =>{
                                 const count = reviews.filter((r) => Math.round(r.rating) === star).length;
                                 return (
-                                    <button key={star} type="button" className={`review-filter-button ${filterStar===null ? "active": ""}`} onClick={()=>setFilterStar(star)}> {star} sao ({count})</button>
+                                    <button key={star} type="button" className={`review-filter-button ${filterStar===star ? "active": ""}`} onClick={()=>setFilterStar(star)}> {star} sao ({count})</button>
                                 );
                             })
                         }
@@ -331,7 +333,7 @@ function MealDetail() {
                 )}
                 {filteredReviews.length===0 && (
                     <p>{ reviews.length===0?"Chưa có đánh giá nào" :`chưa có đánh giá ${filterStar}`}</p>) }
-                {reviews.map((review) => (
+                {filteredReviews.map((review) => (
                     <div key={review.id} className="meal-detail-review">
                         <div className="meal-detail-review-head">
                             <strong>{review.userName}</strong>
