@@ -608,33 +608,7 @@
       "role": "admin"
     }
   ],
-  "orders": [
-    {
-      "id": 1,
-      "userId": 1,
-      "customerName": "Nguyễn Văn A",
-      "phone": "0901234567",
-      "address": "12 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh",
-      "items": [
-        {
-          "mealId": 1,
-          "name": "Phở bò",
-          "price": 45000,
-          "quantity": 2
-        },
-        {
-          "mealId": 10,
-          "name": "Trà đào cam sả",
-          "price": 29000,
-          "quantity": 1
-        }
-      ],
-      "total": 119000,
-      "paymentMethod": "cod",
-      "status": "pending",
-      "createdAt": "2026-11-13T09:30:00"
-    }
-  ],
+  "orders": [],
   "policies": [
     {
       "id": 1,

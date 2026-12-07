@@ -32,6 +32,10 @@
   border: 1px solid #f1e7da;
   border-radius: 16px;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
 }
 .order-history__header {
   display: flex;

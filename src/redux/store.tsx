@@ -29,17 +29,5 @@ store.subscribe(() => {
     }
 });
 
-let previousOrders = store.getState().orders;
-store.subscribe(() => {
-    const currentOrders = store.getState().orders;
-    if (currentOrders !== previousOrders) {
-        previousOrders = currentOrders;
-        localStorage.setItem(
-            "orderHistory",
-            JSON.stringify(currentOrders.items)
-        );
-    }
-});
-
 export type RootState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;

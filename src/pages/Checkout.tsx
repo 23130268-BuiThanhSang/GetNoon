@@ -3,7 +3,11 @@ import CartItemSummary from "../components/CartItemSummary";
 import "../assets/scss/checkout.css";
 import { useAppSelector } from "../redux/Hooks/hooks";
 import { useAppDispatch } from "../redux/Hooks/hooks";
-import { addOrder } from "../redux/slices/orderSlice";
+import {
+    addOrder,
+    saveOrder,
+    removeOrder
+} from "../redux/slices/orderSlice";
 import { clearSelectedItems } from "../redux/slices/cartSlice";
 import { useNavigate } from "react-router-dom";
 function Checkout() {
@@ -36,7 +40,7 @@ function Checkout() {
     });
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
-    const handleConfirmOrder = () => {
+    const handleConfirmOrder = async () => {
         if (selectedItems.length === 0) {
             alert("Your cart is empty!");
             return;
@@ -45,7 +49,16 @@ function Checkout() {
             alert("Please fill in all delivery information!");
             return;
         }
-        dispatch(addOrder({
+        const currentUser = JSON.parse(
+            localStorage.getItem("currentUser") || "null"
+        );
+        if (!currentUser) {
+            alert("Please log in first!");
+            navigate("/login");
+            return;
+        }
+        const orderAction = dispatch(addOrder({
+            userId: currentUser.id,
             items: orderItems,
             customer: {
                 name: customerName.trim(),
@@ -56,8 +69,16 @@ function Checkout() {
             note,
             paymentMethod
         }));
-        dispatch(clearSelectedItems());
-        navigate("/profile");
+        const newOrder = orderAction.payload;
+        try {
+            await dispatch(saveOrder(newOrder)).unwrap();
+            dispatch(clearSelectedItems());
+            navigate("/profile");
+        } catch (error) {
+            dispatch(removeOrder(newOrder.id));
+            alert("Failed to place order. Please try again.");
+            console.error(error);
+        }
     };
     return (
         <div className="main_container">
