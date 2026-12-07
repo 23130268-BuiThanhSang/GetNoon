@@ -6,7 +6,7 @@
 }
 .order-history__title {
   margin: 0 0 24px;
-  color: #14532d;
+  color: #152943;
   font-size: 28px;
   font-weight: 700;
 }
@@ -14,22 +14,22 @@
   padding: 48px 20px;
   text-align: center;
   background-color: white;
-  border: 1px solid #f1e7da;
+  border: 1px solid #e2e8f0;
   border-radius: 16px;
 }
 .order-history__empty h2 {
   margin: 0 0 8px;
-  color: #14532d;
+  color: #152943;
 }
 .order-history__empty p {
   margin: 0;
-  color: #6b5b4b;
+  color: #64748b;
 }
 .order-history__order {
   margin-bottom: 24px;
   padding: 20px;
   background-color: white;
-  border: 1px solid #f1e7da;
+  border: 1px solid #e2e8f0;
   border-radius: 16px;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
   display: block;
@@ -44,22 +44,22 @@
   gap: 16px;
   padding-bottom: 16px;
   margin-bottom: 16px;
-  border-bottom: 1px solid #f1e7da;
+  border-bottom: 1px solid #e2e8f0;
 }
 .order-history__header h2 {
   margin: 0 0 6px;
-  color: #2d2013;
+  color: #0f172a;
   font-size: 17px;
 }
 .order-history__header p {
   margin: 0;
-  color: #6b5b4b;
+  color: #64748b;
   font-size: 13px;
 }
 .order-history__header span {
   padding: 6px 12px;
-  color: #16a34a;
-  background-color: #dcfce7;
+  color: #15803d;
+  background-color: #e8eff7;
   border-radius: 20px;
   font-size: 12px;
   font-weight: 600;
@@ -76,15 +76,15 @@
   align-items: center;
   padding-top: 16px;
   margin-top: 16px;
-  border-top: 1px solid #f1e7da;
+  border-top: 1px solid #e2e8f0;
 }
 .order-history__total span {
-  color: #6b5b4b;
+  color: #64748b;
   font-size: 14px;
   font-weight: 500;
 }
 .order-history__total strong {
-  color: #ea580c;
+  color: #a88145;
   font-size: 20px;
   font-weight: 700;
 }

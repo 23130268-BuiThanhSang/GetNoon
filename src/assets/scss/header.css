@@ -8,13 +8,13 @@
   align-items: center;
   height: 64px;
   padding: 0 24px;
-  background: #fffbf5;
+  background: #f8fafc;
   box-shadow: 2px 4px 10px 0px rgba(0, 0, 0, 0.2);
-  border-bottom: 1px solid #f1e7da;
+  border-bottom: 1px solid #e2e8f0;
 }
 .header_container a {
   text-decoration: none;
-  color: #2d2013;
+  color: #0f172a;
   font-weight: 500;
 }
 .header_container .button_logo {
@@ -24,7 +24,7 @@
   flex-direction: row;
 }
 .header_container .button_logo .logo_text {
-  color: #2d2013;
+  color: #0f172a;
   font-size: 27px;
 }
 .header_container .button_logo .logo_image {
@@ -45,8 +45,8 @@
 }
 .header_container .button_product_list:hover,
 .header_container .button_policy:hover {
-  color: #166534;
-  background: #f0fdf4;
+  color: #1e3a5f;
+  background: #f1f5f9;
   border: solid 1px #0f5132;
 }
 .header_container .button_Cart {
@@ -55,7 +55,7 @@
 }
 .header_container .button_Cart {
   font-size: 20px;
-  color: #f97316;
+  color: #c59d5f;
 }
 .header_container .button_login,
 .header_container .button_register {
@@ -64,18 +64,18 @@
   transition: background 0.2s;
 }
 .header_container .button_register {
-  border: 1px solid #166534;
-  color: #166534;
+  border: 1px solid #1e3a5f;
+  color: #1e3a5f;
 }
 .header_container .button_register:hover {
-  background: #dcfce7;
+  background: #e8eff7;
 }
 .header_container .button_login {
-  background: #166534;
+  background: #1e3a5f;
   color: #fff;
 }
 .header_container .button_login:hover {
-  background: #14532d;
+  background: #152943;
 }
 .header_container .avatar_image {
   width: 45px;
@@ -99,7 +99,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #dc2626;
+  background: #be123c;
   color: white;
   border-radius: 50%;
   font-size: 11px;
