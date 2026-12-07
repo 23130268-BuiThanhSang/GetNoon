@@ -601,29 +601,67 @@
   ],
   "orders": [
     {
-      "id": 1,
-      "userId": 1,
-      "customerName": "Nguyễn Văn A",
-      "phone": "0901234567",
-      "address": "12 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh",
+      "items": [
+        {
+          "mealId": 7,
+          "name": "Bánh mì thịt",
+          "image": "https://placehold.co/600x400?text=Banh+mi+thit",
+          "price": 25000,
+          "quantity": 1,
+          "size": null,
+          "topping": []
+        }
+      ],
+      "customer": {
+        "name": "d",
+        "phone": "1234567890",
+        "address": "ddd"
+      },
+      "deliveryDate": "Today",
+      "note": "",
+      "paymentMethod": "COD",
+      "id": "3b8bf0cc-ea0e-4b35-951e-a97cfee63ef4",
+      "total": 25000,
+      "status": "Pending",
+      "createdAt": "2026-12-07T14:04:53.256Z"
+    },
+    {
       "items": [
         {
           "mealId": 1,
           "name": "Phở bò",
-          "price": 45000,
-          "quantity": 2
-        },
-        {
-          "mealId": 10,
-          "name": "Trà đào cam sả",
-          "price": 29000,
-          "quantity": 1
+          "image": "https://bloganchoi.com/wp-content/uploads/2022/10/pho-bo-1.jpg",
+          "price": 60000,
+          "quantity": 1,
+          "size": {
+            "id": 1,
+            "label": "M",
+            "extra": 0,
+            "type": "food",
+            "note": "Phần tiêu chuẩn"
+          },
+          "topping": [
+            {
+              "id": 1,
+              "name": "Thêm thịt bò tái",
+              "price": 15000,
+              "type": "noodle"
+            }
+          ]
         }
       ],
-      "total": 119000,
-      "paymentMethod": "cod",
-      "status": "pending",
-      "createdAt": "2026-11-13T09:30:00"
+      "customer": {
+        "name": "a",
+        "phone": "1234567890",
+        "address": "cư xá A, ĐH Nông Lâm"
+      },
+      "deliveryDate": "Today",
+      "note": "aaaaaaaaaaaa",
+      "paymentMethod": "COD",
+      "id": "49325cf9-66aa-4d6d-8162-bb5ea9297047",
+      "total": 60000,
+      "status": "Pending",
+      "createdAt": "2026-12-07T14:13:34.602Z"
     }
   ],
   "policies": [
