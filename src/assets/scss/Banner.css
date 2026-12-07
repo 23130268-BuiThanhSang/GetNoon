@@ -5,7 +5,7 @@
   align-items: center;
   gap: 40px;
   padding: 48px;
-  background: #f0fdf4;
+  background: #f1f5f9;
 }
 .banner_container .intro_container {
   flex: 1;
@@ -16,18 +16,18 @@
   margin-bottom: 12px;
   font-size: 14px;
   font-weight: 600;
-  color: #166534;
-  background: #dcfce7;
+  color: #1e3a5f;
+  background: #e8eff7;
   border-radius: 20px;
 }
 .banner_container .intro_container h1 {
   margin-bottom: 16px;
   font-size: 40px;
   font-weight: 700;
-  color: #14532d;
+  color: #152943;
 }
 .banner_container .intro_container p {
-  color: #6b5b4b;
+  color: #64748b;
 }
 .banner_container .intro_container .banner_actions {
   display: flex;
@@ -36,19 +36,19 @@
 }
 .banner_container .intro_container .banner_actions .btn_order {
   color: #fff;
-  background: #f97316;
-  border-color: #f97316;
+  background: #c59d5f;
+  border-color: #c59d5f;
 }
 .banner_container .intro_container .banner_actions .btn_order:hover {
-  background: #ea580c;
-  border-color: #ea580c;
+  background: #a88145;
+  border-color: #a88145;
 }
 .banner_container .intro_container .banner_actions .btn_policy {
-  color: #166534;
+  color: #1e3a5f;
   background: transparent;
 }
 .banner_container .intro_container .banner_actions .btn_policy:hover {
-  border-color: #14532d;
+  border-color: #152943;
 }
 .banner_container .image_container {
   position: relative;
@@ -65,7 +65,7 @@
   object-fit: cover;
   border: 5px solid #fff;
   border-radius: 15px;
-  box-shadow: 0 8px 20px rgba(45, 32, 19, 0.25);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
   transition: transform 0.8s ease, opacity 0.8s ease;
 }
 .banner_container .image_container .photo.pos-0 {

@@ -1,21 +1,21 @@
 .whyUs-section {
   padding: 56px 0;
-  background: #f0fdf4;
+  background: #f1f5f9;
 }
 .whyUs-section .section-title {
   margin-bottom: 32px;
   font-weight: 700;
   text-align: left;
-  color: #14532d;
+  color: #152943;
 }
 .whyUs-section .whyUs-item {
   height: 100%;
   padding: 28px 16px;
   text-align: center;
   background: #fff;
-  border: 1px solid #f1e7da;
+  border: 1px solid #e2e8f0;
   border-radius: 16px;
-  box-shadow: 0 2px 12px rgba(45, 32, 19, 0.08);
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08);
   transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
 }
 .whyUs-section .whyUs-item i {
@@ -26,30 +26,30 @@
   height: 64px;
   margin-bottom: 16px;
   font-size: 1.6rem;
-  color: #166534;
-  background: #dcfce7;
+  color: #1e3a5f;
+  background: #e8eff7;
   border-radius: 50%;
   transition: transform 0.4s, background 0.3s, color 0.3s;
 }
 .whyUs-section .whyUs-item h5 {
   margin-bottom: 8px;
   font-weight: 600;
-  color: #2d2013;
+  color: #0f172a;
 }
 .whyUs-section .whyUs-item p {
   margin: 0;
   font-size: 0.9rem;
   line-height: 1.5;
-  color: #6b5b4b;
+  color: #64748b;
 }
 .whyUs-section .whyUs-item:hover {
   transform: translateY(-6px);
-  border-color: #f97316;
-  box-shadow: 0 10px 24px rgba(45, 32, 19, 0.18);
+  border-color: #c59d5f;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
 }
 .whyUs-section .whyUs-item:hover i {
   color: #fff;
-  background: linear-gradient(135deg, #f1904d, #ea580c);
+  background: linear-gradient(135deg, #dcc08e, #a88145);
 }
 
 /*# sourceMappingURL=WhyUs.css.map */
