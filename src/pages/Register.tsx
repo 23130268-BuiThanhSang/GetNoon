@@ -30,7 +30,14 @@ export default function Register() {
             setIsError(true);
             return;
         }
-        users.push({ username, phone, password });
+
+        users.push({
+            id: crypto.randomUUID(),
+            username,
+            phone,
+            password
+        });
+
         localStorage.setItem("fake_users", JSON.stringify(users));
         setMessage("Register successfully");
         setIsError(false);

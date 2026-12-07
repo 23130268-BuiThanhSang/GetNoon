@@ -1,4 +1,4 @@
-import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
+import { createSlice, createAsyncThunk, type PayloadAction } from "@reduxjs/toolkit";
 import type { CartSize, CartTopping } from "./cartSlice";
 
 export type OrderItem = {
@@ -13,6 +13,7 @@ export type OrderItem = {
 
 export type Order = {
     id: string;
+    userId: string;
     items: OrderItem[];
     total: number;
     status: string;
@@ -30,50 +31,61 @@ export type Order = {
 };
 
 type NewOrder = Omit<Order, "id" | "total" | "status" | "createdAt">;
+export const saveOrder = createAsyncThunk(
+    "orders/saveOrder",
+    async (order: Order) => {
+        const response = await fetch("http://localhost:3001/orders", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(order)
+        });
 
-const loadOrders = (): Order[] => {
-    try {
-        const savedOrders = localStorage.getItem("orderHistory");
-
-        if (savedOrders) {
-            return JSON.parse(savedOrders) as Order[];
+        if (!response.ok) {
+            throw new Error("Failed to save order");
         }
-    } catch (error) {
-        console.error("Failed to load orders:", error);
-    }
 
-    return [];
-};
+        return await response.json() as Order;
+    }
+);
 
 const orderSlice = createSlice({
     name: "orders",
     initialState: {
-        items: loadOrders()
+        items: []
     },
     reducers: {
-        addOrder: (state, action: PayloadAction<NewOrder>) => {
-            const items = action.payload.items;
-
-            const newOrder: Order = {
-                ...action.payload,
-                id: crypto.randomUUID(),
-                total: items.reduce(
-                    (sum, item) => sum + item.price * item.quantity,
-                    0
-                ),
-                status: "Pending",
-                createdAt: new Date().toISOString()
-            };
-
-            state.items.unshift(newOrder);
+        addOrder: {
+            prepare: (order: NewOrder) => {
+                return {
+                    payload: {
+                        ...order,
+                        id: crypto.randomUUID(),
+                        total: order.items.reduce(
+                            (sum, item) => sum + item.price * item.quantity,
+                            0
+                        ),
+                        status: "Pending",
+                        createdAt: new Date().toISOString()
+                    } as Order
+                };
+            },
+            reducer: (state, action: PayloadAction<Order>) => {
+                state.items.unshift(action.payload);
+            }
         },
-
+        removeOrder: (state, action: PayloadAction<string>) => {
+            state.items = state.items.filter(
+                (order) => order.id !== action.payload
+            );
+        },
         clearOrders: (state) => {
             state.items = [];
         }
     }
 });
 
-export const { addOrder, clearOrders } = orderSlice.actions;
+export const { addOrder,removeOrder,clearOrders } = orderSlice.actions;
 
 export default orderSlice.reducer;
