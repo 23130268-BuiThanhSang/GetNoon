@@ -577,6 +577,15 @@
       "rating": 5,
       "comment": "Cà phê đậm vị, vừa ngọt.",
       "createdAt": "2026-11-19T08:30:00"
+    },
+    {
+      "mealId": 1,
+      "userId": 0,
+      "userName": "Bùi Thanh Sang ",
+      "rating": 5,
+      "comment": "Món ăn quả thực sự rất ngon",
+      "createdAt": "2026-12-07T14:00:59.960Z",
+      "id": 8
     }
   ],
   "users": [

@@ -1,0 +1,137 @@
+@use "VariableGlobal" as *;
+.review-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  margin: 16px 0;
+  background: $backgroundColor;
+  border: 1px solid $borderColor;
+  border-radius: 8px;
+  color: $textColor;
+
+  h3 {
+    margin: 0;
+    color: $textColor;
+  }
+}
+
+.review-form-star {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: $textColorMuted;
+}
+
+.review-star-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  color: $accentColor;
+}
+
+.review-star-text {
+  color: $textColor;
+  font-weight: 600;
+}
+
+.review-input,
+.review-textarea {
+  padding: 10px;
+  border: 1px solid $borderColor;
+  border-radius: 6px;
+  background: #fff;
+  color: $textColor;
+  font-family: inherit;
+
+  &:focus {
+    outline: none;
+    border-color: $primaryColor;
+  }
+}
+
+.review-error {
+  margin: 0;
+  color: $dangerColor;
+  font-size: 14px;
+}
+
+.review-submit-button {
+  align-self: flex-start;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  background: $primaryColor;
+  color: #fff;
+  cursor: pointer;
+
+  &:hover {
+    background: $primaryColorDark;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.review-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.review-filter-button {
+  padding: 6px 12px;
+  border: 1px solid $borderColor;
+  border-radius: 20px;
+  background: #fff;
+  color: $textColor;
+  cursor: pointer;
+
+  &:hover {
+    border-color: $primaryColor;
+    background: $backgroundColorSoft;
+  }
+
+  &.active {
+    background: $primaryColor;
+    border-color: $primaryColor;
+    color: #fff;
+  }
+}
+
+.meal-detail-review {
+  padding: 14px;
+  margin-bottom: 12px;
+  background: #fff;
+  border: 1px solid $borderColor;
+  border-radius: 8px;
+  color: $textColor;
+}
+
+.meal-detail-review-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+
+  span {
+    color: $textColorMuted;
+    font-size: 13px;
+  }
+}
+
+.meal-detail-review-stars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: $accentColor;
+  margin-bottom: 8px;
+
+  span {
+    color: $textColor;
+    font-weight: 600;
+  }
+}
