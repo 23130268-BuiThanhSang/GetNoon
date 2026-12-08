@@ -41,6 +41,7 @@ export default function ForgetPass() {
                         <div className="left_content">
                             <h2>Đặt mật khẩu mới</h2>
                             <input type="text" placeholder="Nhập tên tài khoản" value={username} onChange={(e) => setUsername(e.target.value)}/>
+                            <input type="text" placeholder="Nhập email" />
                             <input type="password" placeholder="Nhập mật khẩu mới" value={newPassword} onChange={(e) => setNewPassword(e.target.value)}/>
                             <input type="password" placeholder="Xác nhận mật khẩu" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)}/>
                             {message && (<p className={`form_message ${isError? 'error' : 'success'}`}>{message}</p>)}

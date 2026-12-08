@@ -27,13 +27,8 @@ function About() {
                 <h3 className="about_subtitle">{about.list}</h3>
                 <div className="about_images">
                     {meals.map((meal) => (
-                        <Link
-                            key={meal.id}
-                            to={`/meals/${meal.id}`}
-                            className="about_image_item"
-                        >
+                        <Link key={meal.id} to={`/meals/${meal.id}`} className="about_image_item">
                             <img src={meal.image} alt={meal.name} />
-
                             <div className="image_caption">{meal.name}</div>
                         </Link>
                     ))}
