@@ -38,13 +38,15 @@
   gap: 16px;
 }
 .header_container .button_product_list,
-.header_container .button_policy {
+.header_container .button_policy,
+.header_container .button_about {
   padding: 8px 12px;
   border-radius: 6px;
   transition: color 0.2s, background 0.2s;
 }
 .header_container .button_product_list:hover,
-.header_container .button_policy:hover {
+.header_container .button_policy:hover,
+.header_container .button_about:hover {
   color: #1e3a5f;
   background: #f1f5f9;
   border: solid 1px #0f5132;
