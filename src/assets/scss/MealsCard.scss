@@ -1,5 +1,24 @@
 @use "VariableGlobal" as *;
 
+.meal-detail-link{
+  display: inline-flex;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s;
+  padding: 5px 0;
+  line-height: 2;
+  color: $primaryColorDark;
+  &:hover {
+    color: $accentColorDark;
+
+    i {
+      transform: translateX(4px);
+    }
+  }
+}
 .meal-card {
   display: flex;
   flex-direction: column;
