@@ -28,7 +28,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: #F9F4E9;
+  background-color: #f8fafc;
 }
 
 .left_content {
@@ -47,6 +47,7 @@
   border: 1px solid lightgray;
   outline: none;
   border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .left_content button {
@@ -60,10 +61,11 @@
   outline: none;
   cursor: pointer;
   border-radius: 10px;
-  background-color: #1D8746;
+  background-color: #1e3a5f;
   color: white;
   padding: 10px;
   font-size: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .left_content button:hover {
@@ -76,7 +78,7 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background-color: #1D8746;
+  background-color: #152943;
 }
 
 .login_right p {
@@ -99,7 +101,7 @@
 }
 
 .right_content h2 {
-  color: #FFC053;
+  color: #dcc08e;
   font-size: 40px;
 }
 
@@ -112,11 +114,11 @@ a {
 }
 
 .green_bg {
-  color: #FFC053 !important;
+  color: #dcc08e !important;
 }
 
 .white_bg {
-  color: #54B840;
+  color: #1e3a5f;
   font-weight: bold;
 }
 
@@ -126,7 +128,7 @@ a {
 }
 
 .form_message.success {
-  color: #54B840;
+  color: #1e3a5f;
 }
 
 .form_message.error {

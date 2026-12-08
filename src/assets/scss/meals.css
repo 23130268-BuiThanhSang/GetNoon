@@ -138,6 +138,7 @@
 
 .meals_pagination button:hover {
   background: #e8eff7;
+  font-weight: bold;
 }
 
 .featuredProduct {
