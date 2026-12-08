@@ -13,7 +13,7 @@ export function Header() {
         localStorage.removeItem('isLogin');
         localStorage.removeItem('currentUser');
         setIsLogin(false);
-        window.location.reload();
+        window.location.href = '/';
     }
 
     const cartItems = useAppSelector((state) => state.cart.items);

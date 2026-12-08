@@ -15,10 +15,9 @@ function Meals() {
     const [priceRange, setPriceRange] = useState<string>("all");
     const categoriesFromStore = useAppSelector((state) => state.categories?.items ?? []);
     const [sortBy, setSortBy] = useState<string>("featured");
-
-    const { data: categoriesData, loading: categoriesLoading, error: categoriesError } = useAPI(`${API_URL}/categories`);
-    const visible_count = 10;
-    const step_count = 10;
+    const { data: categoriesData, loading: categoriesLoading, error: categoriesError } = useAPI("http://localhost:3001/categories");
+    const visible_count = 8;
+    const step_count = 8;
     const [visibleCount, setVisibleCount] = useState<number>(visible_count);
 
     const normalizeVietnamese = (text: string): string => {
@@ -79,7 +78,7 @@ function Meals() {
                     return 0;
             }
         });
-    }, [meals, selectedCategory, priceRange, searchQuery, sortBy]);
+    }, [meals, selectedCategory, priceRange, normalizedQuery, sortBy]);
 
     const hasActiveFilters =
         searchQuery.trim() !== "" ||
@@ -93,11 +92,8 @@ function Meals() {
         setSelectedCategory("all");
         setPriceRange("all");
         setSortBy("featured");
-    };
-
-    useEffect(() => {
         setVisibleCount(visible_count);
-    }, [searchQuery, selectedCategory, priceRange, sortBy]);
+    };
 
     const visibleMeals = useMemo(
         () => filteredMeals.slice(0, visibleCount),
@@ -114,11 +110,11 @@ function Meals() {
                 <div className="search_group">
                     <div className="filter_content">
                         <p className="name_filter">Tìm kiếm</p>
-                        <input className="meals_input" type="text" placeholder="Nhập tên món ăn" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} />
+                        <input className="meals_input" type="text" placeholder="Nhập tên món ăn" value={searchQuery} onChange={(e) => { setVisibleCount(visible_count); setSearchQuery(e.target.value)}} />
                     </div>
                     <div className="filter_content">
                         <p className="name_filter">Sắp xếp</p>
-                        <select className="meals_select" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
+                        <select className="meals_select" value={sortBy} onChange={(e) => { setVisibleCount(visible_count); setSortBy(e.target.value)}}>
                             <option value="featured">Nổi bật</option>
                             <option value="name_asc">Tên A - Z</option>
                             <option value="name_desc">Tên Z - A</option>
@@ -134,7 +130,7 @@ function Meals() {
                     <div className="space_filter"></div>
                     <div className="filter_content">
                         <p className="name_filter">Danh mục</p>
-                        <select className="meals_select_left" value={selectedCategory} onChange={(e) => setSelectedCategory(e.target.value)}>
+                        <select className="meals_select_left" value={selectedCategory} onChange={(e) => { setSelectedCategory(e.target.value); setVisibleCount(visible_count);}}>
                             <option value="all">{categoriesLoading ? "Đang tải danh mục..." : "Tất cả danh mục"}</option>
                             {categories.map(cat => (
                                 <option key={cat.id} value={cat.name}>{cat.name}</option>
@@ -147,7 +143,7 @@ function Meals() {
                     <div className="space_filter"></div>
                     <div className="filter_content">
                         <p className="name_filter">Khoảng giá</p>
-                        <select className="meals_select_left" value={priceRange} onChange={(e) => setPriceRange(e.target.value)}>
+                        <select className="meals_select_left" value={priceRange} onChange={(e) => { setPriceRange(e.target.value); setVisibleCount(visible_count); }}>
                             <option value="all">Tất cả mức giá</option>
                             <option value="under_50k">Dưới 50,000đ</option>
                             <option value="50k_75k">50,000 - 75,000đ</option>

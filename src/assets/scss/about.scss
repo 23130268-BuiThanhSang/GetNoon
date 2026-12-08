@@ -9,6 +9,7 @@
 .about_container {
   line-height: 1;
   margin-left: 37px;
+  color: $primaryColor;
 }
 
 .about_container h1 {
@@ -38,6 +39,11 @@
   }
 }
 
+.about_images img:hover {
+  width: 227px;
+  height: 227px;
+}
+
 .about_content {
   margin-top: 20px;
   margin-bottom: 20px;
@@ -48,4 +54,7 @@
   justify-content: center;
   text-align: center;
   margin-top: 7px;
+  text-decoration: none;
+  color: $primaryColor;
+  font-weight: bold;
 }

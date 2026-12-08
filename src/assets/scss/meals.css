@@ -138,12 +138,13 @@
 
 .meals_pagination button:hover {
   background: #e8eff7;
+  font-weight: bold;
 }
 
 .featuredProduct {
   margin-top: 30px;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 20px;
 }
 

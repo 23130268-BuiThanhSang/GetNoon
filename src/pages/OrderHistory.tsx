@@ -1,8 +1,33 @@
-import { useAppSelector } from "../redux/Hooks/hooks.tsx";
 import OrderMeal from "../components/OrderMeal";
-import '../assets/scss/OrderHistory.css';
+import "../assets/scss/OrderHistory.css";
+import { Link } from "react-router-dom";
+import type { Order } from "../redux/slices/orderSlice";
+import useAPI from "../redux/Hooks/useAPI.tsx";
+
 function OrderHistory() {
-    const orders = useAppSelector((state) => state.orders.items);
+    const currentUser = JSON.parse(
+        localStorage.getItem("currentUser") || "null"
+    );
+
+    const { loading, data, error } = useAPI(
+        currentUser
+            ? `http://localhost:3001/orders?userId=${encodeURIComponent(currentUser.id)}`
+            : ""
+    );
+
+    const orders = (data ?? []) as Order[];
+
+    if (!currentUser) {
+        return <p>Please log in to view your orders.</p>;
+    }
+
+    if (loading) {
+        return <p>Loading orders...</p>;
+    }
+
+    if (error) {
+        return <p>Failed to load orders.</p>;
+    }
 
     if (orders.length === 0) {
         return (
@@ -15,7 +40,11 @@ function OrderHistory() {
     return (
         <div className="order-history">
             {orders.map((order) => (
-                <div className="order-history__order" key={order.id}>
+                <Link
+                    to={`/orders/${order.id}`}
+                    className="order-history__order"
+                    key={order.id}
+                >
                     <div className="order-history__header">
                         <div>
                             <h2>Đơn hàng mã #{order.id}</h2>
@@ -47,7 +76,7 @@ function OrderHistory() {
                             {order.total.toLocaleString("vi-VN")} VND
                         </strong>
                     </div>
-                </div>
+                </Link>
             ))}
         </div>
     );

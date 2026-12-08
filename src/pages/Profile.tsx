@@ -10,11 +10,7 @@ function Profile(){
         return storedUser ? JSON.parse(storedUser) : null;
     });
 
-    const handleLogout = () => {
-        localStorage.removeItem('isLogin');
-        localStorage.removeItem('currentUser');
-        window.location.href = '/';
-    }
+
 
     return (
         <div className="profile_container">
@@ -23,9 +19,7 @@ function Profile(){
                     <img src={defaultAvatar} className="avatar_image"/>
                     <h2>{currentUser.username}</h2>
                 </div>
-                <div>
-                    <button onClick={handleLogout}> Đăng xuất</button>
-                </div>
+
             </div>
             <div className="profile_group">
                 <div className="left_profile">

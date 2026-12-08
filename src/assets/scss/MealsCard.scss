@@ -8,6 +8,7 @@
   border-radius: 16px;
   overflow: hidden;
   transition: transform 0.3s;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 
   &:hover {
     transform: translateY(-6px);

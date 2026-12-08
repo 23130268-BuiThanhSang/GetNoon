@@ -12,6 +12,7 @@ import Profile from "./pages/Profile.tsx";
 import OrderHistory from "./pages/OrderHistory.tsx";
 import About from "./pages/About.tsx";
 import Checkout from "./pages/Checkout.tsx";
+import OrderDetail from "./components/OrderDetail.tsx";
 
 const router = createBrowserRouter([
     {
@@ -46,6 +47,10 @@ const router = createBrowserRouter([
             {
                 path: "orders",
                 element: <OrderHistory />
+            },
+            {
+                path: "orders/:id",
+                element: <OrderDetail />
             },
             {
                 path: "about",

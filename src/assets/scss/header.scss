@@ -39,14 +39,16 @@
     gap: 16px;
   }
   .button_product_list,
-  .button_policy{
+  .button_policy,
+  .button_about {
     padding:  8px 12px;
     border-radius: 6px;
     transition: color 0.2s,background 0.2s;
 
   }
   .button_product_list:hover,
-  .button_policy:hover{
+  .button_policy:hover,
+  .button_about:hover {
     color:$primaryColor;
     background: $backgroundColorSoft;
     border: solid 1px #0f5132;

@@ -608,33 +608,7 @@
       "role": "admin"
     }
   ],
-  "orders": [
-    {
-      "id": 1,
-      "userId": 1,
-      "customerName": "Nguyễn Văn A",
-      "phone": "0901234567",
-      "address": "12 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh",
-      "items": [
-        {
-          "mealId": 1,
-          "name": "Phở bò",
-          "price": 45000,
-          "quantity": 2
-        },
-        {
-          "mealId": 10,
-          "name": "Trà đào cam sả",
-          "price": 29000,
-          "quantity": 1
-        }
-      ],
-      "total": 119000,
-      "paymentMethod": "cod",
-      "status": "pending",
-      "createdAt": "2026-11-13T09:30:00"
-    }
-  ],
+  "orders": [],
   "policies": [
     {
       "id": 1,
@@ -680,6 +654,6 @@
       "Thực đơn đa dạng, phong phú với đầy đủ món mặn, món xào, canh nóng và rau xanh giúp bạn dễ dàng chọn món hợp khẩu vị.",
       "Chỉ với vài thao tác đặt món trực tuyến, bữa trưa của bạn sẽ được chuẩn bị từ nguyên liệu tươi mỗi sáng và giao đúng khung giờ nghỉ trưa."
     ],
-    "list": "Danh sách thực đơn hôm nay:"
+    "list": "Danh sách thực đơn:"
   }
 }
