@@ -3,9 +3,10 @@ import type { AboutData } from "../redux/slices/aboutSlice.tsx";
 import "../assets/scss/about.css";
 import {Link} from "react-router-dom";
 import {useAppSelector} from "../redux/Hooks/hooks.tsx";
+import {API_URL} from "../config/api.ts";
 
 function About() {
-    const { data, loading, error } = useAPI("http://localhost:3001/about");
+    const { data, loading, error } = useAPI(`${API_URL}/about`);
     const about = data as AboutData | null;
     const meals = useAppSelector((state) => state.meals.items);
 

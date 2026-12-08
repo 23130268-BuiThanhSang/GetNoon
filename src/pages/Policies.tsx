@@ -1,9 +1,10 @@
 import type { Policy } from "../redux/slices/policySlice.tsx";
 import '../assets/scss/policy.css';
 import useAPI from "../redux/Hooks/useAPI.tsx";
+import {API_URL} from "../config/api.ts";
 
 function Policies(){
-    const { data, loading, error } = useAPI("http://localhost:3001/policies");
+    const { data, loading, error } = useAPI(`${API_URL}/policies`);
     const policy = (data as Policy[]) || [];
 
     if (loading) return <p>Đang tải chính sách...</p>;

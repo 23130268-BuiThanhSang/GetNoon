@@ -4,11 +4,12 @@ import {useAppDispatch, useAppSelector} from "../redux/Hooks/hooks.tsx";
 import useAPI from "../redux/Hooks/useAPI.tsx";
 import {setCategories} from "../redux/slices/CategoriesSlice.tsx";
 import {useEffect} from "react";
+import {API_URL} from "../config/api.ts";
 function Catagories(){
     const navigate = useNavigate();
     const categories = useAppSelector((state)=>state.categories.items);
     const dispatch = useAppDispatch();
-    const {data,loading,error} = useAPI("http://localhost:3001/categories");
+    const {data,loading,error} = useAPI(`${API_URL}/categories`);
     useEffect(() => {
         if(data){
             dispatch(setCategories(data));
