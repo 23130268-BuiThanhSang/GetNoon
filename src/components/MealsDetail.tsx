@@ -7,6 +7,7 @@ import {useParams} from "react-router-dom";
 import { useAppDispatch } from "../redux/Hooks/hooks.tsx";
 import { addToCart } from "../redux/slices/cartSlice";
 import "../assets/scss/Review.css";
+import {API_URL} from "../config/api.ts";
 
 
 
@@ -28,7 +29,7 @@ const renderStar = (rating:number)=>{
     )
 }
 
-const API_URL = "http://localhost:3001";
+const API_URL_MEAL_DETAIL = `${API_URL}`;
 function MealDetail() {
     const {id} = useParams();
 
@@ -89,7 +90,7 @@ function MealDetail() {
         }
         let ignore = false;
         const query = meal.sizeIds.map((id)=>`id=${id}`).join('&');
-        fetch(`${API_URL}/sizes?${query}`)
+        fetch(`${API_URL_MEAL_DETAIL}/sizes?${query}`)
             .then(
             (res)=>res.json()
         ).then((data:Size[])=>{
@@ -110,7 +111,7 @@ function MealDetail() {
         }
         let ignore = false;
         const query = meal.toppingIds.map((id)=>`id=${id}`).join('&');
-        fetch(`${API_URL}/toppings?${query}`)
+        fetch(`${API_URL_MEAL_DETAIL}/toppings?${query}`)
             .then(
                 (res)=>res.json()
             ).then((data:Topping[])=>{
@@ -136,7 +137,7 @@ function MealDetail() {
             return;
         }
         let ignore = false;
-        fetch(`${API_URL}/reviews?mealId=${mealId}`).then((res)=>res.json()).then((data:Review[])=>{
+        fetch(`${API_URL_MEAL_DETAIL}/reviews?mealId=${mealId}`).then((res)=>res.json()).then((data:Review[])=>{
             if(ignore){
                 return;
             }
@@ -163,7 +164,7 @@ function MealDetail() {
         try {
             setSubmitting(true);
             setReviewError("");
-            const response = await fetch(`${API_URL}/reviews`, {
+            const response = await fetch(`${API_URL_MEAL_DETAIL}/reviews`, {
                 method: "POST",
                 headers:{
                     "Content-Type": "application/json",

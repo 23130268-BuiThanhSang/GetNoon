@@ -5,6 +5,7 @@ import type { Category } from "../redux/slices/CategoriesSlice.tsx";
 import { setCategories} from "../redux/slices/CategoriesSlice.tsx";
 import useAPI from "../redux/Hooks/useAPI.tsx";
 import MealCard from "../components/MealCard.tsx";
+import {API_URL} from "../config/api.ts";
 
 function Meals() {
     const dispatch = useAppDispatch();
@@ -14,7 +15,7 @@ function Meals() {
     const [priceRange, setPriceRange] = useState<string>("all");
     const categoriesFromStore = useAppSelector((state) => state.categories?.items ?? []);
     const [sortBy, setSortBy] = useState<string>("featured");
-    const { data: categoriesData, loading: categoriesLoading, error: categoriesError } = useAPI("http://localhost:3001/categories");
+    const { data: categoriesData, loading: categoriesLoading, error: categoriesError } = useAPI(`${API_URL}/categories`);
     const visible_count = 8;
     const step_count = 8;
     const [visibleCount, setVisibleCount] = useState<number>(visible_count);

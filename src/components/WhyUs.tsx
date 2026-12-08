@@ -3,10 +3,11 @@ import {useAppDispatch, useAppSelector} from "../redux/Hooks/hooks.tsx";
 import {useEffect} from "react";
 import {setWhyUs} from "../redux/slices/WhyUsSlice.tsx";
 import "../assets/scss/WhyUs.css";
+import {API_URL} from "../config/api.ts";
 function WhyUs() {
     const whyUs = useAppSelector((state)=>state.whyUs.items);
     const dispatch = useAppDispatch();
-    const {data, loading, error} = useAPI("http://localhost:3001/whyUs");
+    const {data, loading, error} = useAPI(`${API_URL}/whyUs`);
     useEffect(() => {
         if(data){
            dispatch(setWhyUs(data));
