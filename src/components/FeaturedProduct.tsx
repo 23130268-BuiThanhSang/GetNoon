@@ -6,7 +6,7 @@ import {Link} from "react-router-dom";
 
 function FeaturedProduct(){
     const meals = useAppSelector(state => state.meals.items);
-    const featuredMeals = useMemo(()=>meals.filter((meal)=>meal.isFeatured).slice(0,5),[meals]);
+    const featuredMeals = useMemo(()=>meals.filter((meal)=>meal.isFeatured).slice(0,4),[meals]);
     return (
         <section className="featured-product-section container">
             <div className="featured-product-header">
