@@ -3,27 +3,27 @@
     {
       "id": 1,
       "name": "Món nước",
-      "image": "https://sohanews.sohacdn.com/160588918557773824/2026/11/12/e268f5a51186447184d3e82a717a322d-1794496346760830756345.jpg"
+      "image": "https://res.cloudinary.com/mlmcb0qt/image/upload/v1796827929/phobo.jpg"
     },
     {
       "id": 2,
       "name": "Món mặn",
-      "image": "https://grooviet.com/wp-content/uploads/2025/10/img_3af9dfecb8252f58c114ff7e4fe7302ddr.webp"
+      "image": "https://res.cloudinary.com/mlmcb0qt/image/upload/v1796827929/comtam.jpg"
     },
     {
       "id": 3,
       "name": "Món chay",
-      "image": "https://grooviet.com/wp-content/uploads/2025/10/img_3af9dfecb8252f58c114ff7e4fe7302ddr.webp"
+      "image": "https://res.cloudinary.com/mlmcb0qt/image/upload/v1796827930/comchay.webp"
     },
     {
       "id": 4,
       "name": "Đồ ăn nhanh",
-      "image": "https://i.ytimg.com/vi/VKIpiGdDvns/maxresdefault.jpg"
+      "image": "https://res.cloudinary.com/mlmcb0qt/image/upload/v1796827930/banhmi.jpg"
     },
     {
       "id": 5,
       "name": "Đồ uống",
-      "image": "https://th.bing.com/th/id/R.fc51f9d712b2f7f3e1e4ebf492fbeefd?rik=BLHgFJZGkHj6PQ&pid=ImgRaw&r=0"
+      "image": "https://res.cloudinary.com/mlmcb0qt/image/upload/v1796828186/douong.jpg"
     }
   ],
   "whyUs": [
@@ -58,7 +58,7 @@
       "name": "Phở bò",
       "description": "Nước dùng hầm xương 12 tiếng, thịt bò tái mềm, bánh phở dai.",
       "price": 45000,
-      "image": "https://bloganchoi.com/wp-content/uploads/2022/10/pho-bo-1.jpg",
+      "image": "https://res.cloudinary.com/mlmcb0qt/image/upload/v1796828093/phoho1.webp",
       "category": "Món nước",
       "rating": 4.8,
       "isFeatured": true,
