@@ -12,11 +12,16 @@
     },
     {
       "id": 3,
+      "name": "Món chay",
+      "image": "https://grooviet.com/wp-content/uploads/2025/10/img_3af9dfecb8252f58c114ff7e4fe7302ddr.webp"
+    },
+    {
+      "id": 4,
       "name": "Đồ ăn nhanh",
       "image": "https://i.ytimg.com/vi/VKIpiGdDvns/maxresdefault.jpg"
     },
     {
-      "id": 4,
+      "id": 5,
       "name": "Đồ uống",
       "image": "https://th.bing.com/th/id/R.fc51f9d712b2f7f3e1e4ebf492fbeefd?rik=BLHgFJZGkHj6PQ&pid=ImgRaw&r=0"
     }
@@ -72,11 +77,11 @@
     },
     {
       "id": 2,
-      "name": "Bún bò Huế",
-      "description": "Nước dùng đậm vị sả và mắm ruốc, giò heo, chả cua, huyết.",
+      "name": "Tàu hủ kho sả ớt",
+      "description": "Tàu hủ chiên vàng thấm vị sả ớt băm, mặn ngọt hài hòa, cay nhẹ.",
       "price": 48000,
-      "image": "https://placehold.co/600x400?text=Bun+bo+Hue",
-      "category": "Món nước",
+      "image": "https://res.cloudinary.com/mlmcb0qt/image/upload/v1796789075/tauhukhosaot.jpg",
+      "category": "Món chay",
       "rating": 4.7,
       "isFeatured": true,
       "sizeIds": [
@@ -97,7 +102,7 @@
       "name": "Hủ tiếu Nam Vang",
       "description": "Nước lèo ngọt thanh từ xương heo, tôm, thịt bằm, gan, trứng cút.",
       "price": 42000,
-      "image": "https://placehold.co/600x400?text=Hu+tieu",
+      "image": "https://res.cloudinary.com/mlmcb0qt/image/upload/v1796789074/hutieunamvang.webp",
       "category": "Món nước",
       "rating": 4.5,
       "isFeatured": false,
@@ -119,7 +124,7 @@
       "name": "Cơm tấm sườn",
       "description": "Sườn nướng than, bì, chả trứng, nước mắm chua ngọt.",
       "price": 40000,
-      "image": "https://placehold.co/600x400?text=Com+tam+suon",
+      "image": "https://res.cloudinary.com/mlmcb0qt/image/upload/v1796789076/comtamsuon.webp",
       "category": "Món mặn",
       "rating": 4.8,
       "isFeatured": true,
@@ -141,7 +146,7 @@
       "name": "Cơm gà xối mỡ",
       "description": "Gà chiên da giòn rụm, cơm chiên vàng, dưa leo, nước mắm gừng.",
       "price": 42000,
-      "image": "https://placehold.co/600x400?text=Com+ga+xoi+mo",
+      "image": "https://res.cloudinary.com/mlmcb0qt/image/upload/v1796789076/comgaxoimo.jpg",
       "category": "Món mặn",
       "rating": 4.6,
       "isFeatured": true,
@@ -181,7 +186,7 @@
       "name": "Bánh mì thịt",
       "description": "Bánh mì giòn, pate, thịt nguội, chả lụa, rau thơm, đồ chua.",
       "price": 25000,
-      "image": "https://placehold.co/600x400?text=Banh+mi+thit",
+      "image": "https://res.cloudinary.com/mlmcb0qt/image/upload/v1796789075/banhmithit.jpg",
       "category": "Đồ ăn nhanh",
       "rating": 4.7,
       "isFeatured": true,
@@ -199,7 +204,7 @@
       "name": "Bánh mì ốp la",
       "description": "Bánh mì nóng với trứng ốp la, pate, xúc xích, tương ớt.",
       "price": 22000,
-      "image": "https://placehold.co/600x400?text=Banh+mi+op+la",
+      "image": "https://res.cloudinary.com/mlmcb0qt/image/upload/v1796789075/banhmiopla.jpg",
       "category": "Đồ ăn nhanh",
       "rating": 4.3,
       "isFeatured": false,
@@ -216,7 +221,7 @@
       "name": "Gỏi cuốn tôm thịt",
       "description": "4 cuốn gỏi tươi với tôm, thịt luộc, bún, rau sống, chấm tương đậu phộng.",
       "price": 30000,
-      "image": "https://placehold.co/600x400?text=Goi+cuon",
+      "image": "https://res.cloudinary.com/mlmcb0qt/image/upload/v1796789075/goicuontomthit.jpg",
       "category": "Đồ ăn nhanh",
       "rating": 4.6,
       "isFeatured": false,
@@ -228,10 +233,84 @@
     },
     {
       "id": 10,
+      "name": "Mì quảng",
+      "description": "Sợi mì vàng dai ăn kèm tôm, thịt heo, trứng cút, đậu phộng rang và bánh tráng mè giòn.",
+      "price": 42000,
+      "image": "https://res.cloudinary.com/mlmcb0qt/image/upload/v1796791617/miquang.png",
+      "category": "Món nước",
+      "rating": 4.9,
+      "isFeatured": true,
+      "sizeIds": [
+        1,
+        2,
+        3
+      ],
+      "toppingIds": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Hủ tiếu xào chay",
+      "description": "Sợi hủ tiếu dai mềm xào cùng tàu hủ chiên, nấm rơm, cải ngọt và cà rốt đậm vị.",
+      "price": 35000,
+      "image": "https://res.cloudinary.com/mlmcb0qt/image/upload/v1796791604/hutieuxaochay.webp",
+      "category": "Món chay",
+      "rating": 4.7,
+      "isFeatured": true,
+      "sizeIds": [
+        1,
+        2
+      ],
+      "toppingIds": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Bún nem nướng",
+      "description": "Bún tươi, nem nướng đậm vị, chả ram giòn rụm, rau sống và nước mắm pha hài hòa.",
+      "price": 30000,
+      "image": "https://res.cloudinary.com/mlmcb0qt/image/upload/v1796791827/bunnemnuong.webp",
+      "category": "Món mặn",
+      "rating": 4.7,
+      "isFeatured": true,
+      "sizeIds": [
+        1,
+        2
+      ],
+      "toppingIds": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Cơm canh chua chay",
+      "description": "Nước canh chua ngọt thanh mát từ me và thơm, nấu cùng đậu bắp, bạc hà, cà chua và tàu hủ.",
+      "price": 36000,
+      "image": "https://res.cloudinary.com/mlmcb0qt/image/upload/v1796791597/canhchuachay.jpg",
+      "category": "Món chay",
+      "rating": 4.7,
+      "isFeatured": true,
+      "sizeIds": [
+        1,
+        2
+      ],
+      "toppingIds": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": 14,
       "name": "Trà đào cam sả",
       "description": "Trà đen ủ lạnh, đào miếng, cam tươi, sả thơm.",
       "price": 29000,
-      "image": "https://placehold.co/600x400?text=Tra+dao+cam+sa",
+      "image": "https://res.cloudinary.com/mlmcb0qt/image/upload/v1796790180/tradaocamsa.jpg",
       "category": "Đồ uống",
       "rating": 4.7,
       "isFeatured": true,
@@ -247,11 +326,11 @@
       ]
     },
     {
-      "id": 11,
+      "id": 15,
       "name": "Cà phê sữa đá",
       "description": "Cà phê phin đậm vị pha sữa đặc, uống cùng đá viên.",
       "price": 25000,
-      "image": "https://placehold.co/600x400?text=Ca+phe+sua+da",
+      "image": "https://res.cloudinary.com/mlmcb0qt/image/upload/v1796790180/caphesuada.webp",
       "category": "Đồ uống",
       "rating": 4.8,
       "isFeatured": false,
@@ -268,11 +347,11 @@
       ]
     },
     {
-      "id": 12,
+      "id": 16,
       "name": "Sinh tố bơ",
       "description": "Bơ sáp xay mịn với sữa đặc và đá, béo ngậy.",
       "price": 35000,
-      "image": "https://placehold.co/600x400?text=Sinh+to+bo",
+      "image": "https://res.cloudinary.com/mlmcb0qt/image/upload/v1796790518/sinhtobo.webp",
       "category": "Đồ uống",
       "rating": 4.5,
       "isFeatured": false,
