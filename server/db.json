@@ -577,6 +577,15 @@
       "rating": 5,
       "comment": "Cà phê đậm vị, vừa ngọt.",
       "createdAt": "2026-11-19T08:30:00"
+    },
+    {
+      "mealId": 2,
+      "userId": 0,
+      "userName": "Bùi Thanh Sang ",
+      "rating": 5,
+      "comment": "Thức ăn khá ngon",
+      "createdAt": "2026-12-09T14:02:34.462Z",
+      "id": 8
     }
   ],
   "users": [
@@ -599,7 +608,61 @@
       "role": "admin"
     }
   ],
-  "orders": [],
+  "orders": [
+    {
+      "items": [
+        {
+          "mealId": 6,
+          "name": "Cơm chiên dương châu",
+          "image": "https://res.cloudinary.com/mlmcb0qt/image/upload/v1796747985/comchien.jpg",
+          "price": 44000,
+          "quantity": 1,
+          "size": {
+            "id": 1,
+            "label": "M",
+            "extra": 0,
+            "type": "food",
+            "note": "Phần tiêu chuẩn"
+          },
+          "topping": [
+            {
+              "id": 14,
+              "name": "Thêm trứng ốp la",
+              "price": 6000,
+              "type": "rice"
+            }
+          ]
+        },
+        {
+          "mealId": 4,
+          "name": "Cơm tấm sườn",
+          "image": "https://placehold.co/600x400?text=Com+tam+suon",
+          "price": 40000,
+          "quantity": 1,
+          "size": {
+            "id": 1,
+            "label": "M",
+            "extra": 0,
+            "type": "food",
+            "note": "Phần tiêu chuẩn"
+          },
+          "topping": []
+        }
+      ],
+      "customer": {
+        "name": "Bùi Thanh Sang",
+        "phone": "0829811312",
+        "address": "123/4"
+      },
+      "deliveryDate": "Today",
+      "note": "",
+      "paymentMethod": "COD",
+      "id": "6e883601-6049-4901-971d-38d6f7c296d4",
+      "total": 84000,
+      "status": "Pending",
+      "createdAt": "2026-12-09T14:04:15.883Z"
+    }
+  ],
   "policies": [
     {
       "id": 1,
