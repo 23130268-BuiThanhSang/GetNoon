@@ -8,9 +8,8 @@ import { useAppDispatch } from "../redux/Hooks/hooks.tsx";
 import { addToCart } from "../redux/slices/cartSlice";
 import "../assets/scss/Review.css";
 import {API_URL} from "../config/api.ts";
-
-
-
+import useAPI from "../redux/Hooks/useAPI.tsx";
+import type {Order} from "../redux/slices/orderSlice.tsx";
 type Size = {id:number, label:string, extra:number,note:string};
 type Topping ={id:number, name:string, price:number};
 type Review ={id:number, mealId:number, userId:number,userName:string,rating:number,comment:string, createdAt:string};
@@ -36,7 +35,7 @@ function MealDetail() {
     const meal = useAppSelector((state) =>
         state.meals.items.find((meal) => meal.id === Number(id))
     );
-
+    const mealId = meal?.id;
     const [sizes, setSizes] = useState<Size[]>([]);
     const [size, setSize] = useState<Size|null>(null);
 
@@ -51,6 +50,28 @@ function MealDetail() {
     const [submitting, setSubmitting] = useState(false);
     const [reviewError, setReviewError] = useState("");
     const [filterStar, setFilterStar] = useState<number|null>(null);
+
+    const currentUser = JSON.parse(
+        localStorage.getItem("currentUser") || "null"
+    );
+
+    const { data } = useAPI(
+        currentUser
+            ? `${API_URL}/orders?userId=${encodeURIComponent(currentUser.id)}`
+            : ""
+    );
+    const orders = (data ?? []) as Order[];
+    const purchased = orders.some((order) =>
+        order.items?.some(
+            (item) =>  Number(mealId) === Number(item.mealId)
+        ));
+
+
+
+
+
+
+
 
     const dispatch = useAppDispatch();
     const [showAddedToast, setShowAddedToast] = useState(false);
@@ -131,7 +152,6 @@ function MealDetail() {
     }
 
 
-    const mealId = meal?.id;
     useEffect(() => {
         if(mealId===undefined) {
             return;
@@ -207,7 +227,6 @@ function MealDetail() {
 
 
     const unitPrice = meal.price+(activeSize?.extra ??0)+activeTopping.reduce((sum,t)=> sum+t.price,0);
-
 
 
 
@@ -301,24 +320,36 @@ function MealDetail() {
             </div>
             <div className="meal-detail-reviews">
                 <h2>Đánh Giá Của khách hàng</h2>
-                <form className="review-form" onSubmit={handleSubmit}>
-                    <h3> Viết đánh giá của bạn</h3>
-                    <div className="review-form-star">
-                        <span>Đánh giá:</span>
-                        {[1,2,3,4,5].map((star) =>(
-                            <button key={star} type="button" className="review-star-button" onClick={()=>setRating(star)} onMouseEnter={()=>setHoverRating(star)} onMouseLeave={()=>setHoverRating(0)}>
-                                <i className={star<=(hoverRating||rating) ? "fa-solid fa-star" : "fa-regular fa-star"}></i>
-                            </button>
+                { purchased ? (
+                    <form className="review-form" onSubmit={handleSubmit}>
+                        <h3> Viết đánh giá của bạn</h3>
+                        <div className="review-form-star">
+                            <span>Đánh giá:</span>
+                            {[1,2,3,4,5].map((star) =>(
+                                <button key={star} type="button" className="review-star-button" onClick={()=>setRating(star)} onMouseEnter={()=>setHoverRating(star)} onMouseLeave={()=>setHoverRating(0)}>
+                                    <i className={star<=(hoverRating||rating) ? "fa-solid fa-star" : "fa-regular fa-star"}></i>
+                                </button>
                             ))}
-                        <span className="review-star-text">{rating}/5</span>
-                    </div>
+                            <span className="review-star-text">{rating}/5</span>
+                        </div>
                         <input type="text" className="review-input" placeholder="Nhập tên của bạn ..." value={userName} onChange={(e) => setUserName(e.target.value)} disabled={submitting} />
                         <textarea className="review-textarea" rows={3} placeholder="chia sẻ cảm nhận của bạn về món ăn ..." value ={comment} onChange={(e) => setComment(e.target.value)} disabled={submitting} />
-                    {reviewError && <p className="review-error">{reviewError}</p>}
-                    <button type="submit" className="review-submit-button" disabled={submitting}>
-                        {submitting ? "Đang gửi ...": "Gửi đánh giá"}
-                    </button>
-                </form>
+                        {reviewError && <p className="review-error">{reviewError}</p>}
+                        <button type="submit" className="review-submit-button" disabled={submitting}>
+                            {submitting ? "Đang gửi ...": "Gửi đánh giá"}
+                        </button>
+                    </form>
+                ) : (
+                    <div className="review-form review-locked">
+                        <h3>Viết đánh giá của bạn</h3>
+                        <p className="review-notice">
+                            <i className="fa-solid fa-circle-info"></i>{" "}
+                            Bạn cần đặt mua món ăn này trước để có thể gửi đánh giá.
+                        </p>
+                    </div>
+                )
+                }
+
                 {reviews.length > 0 && (
                     <div className="review-filters">
                         <button type="button" className={`review-filter-button ${filterStar===null ? "active": ""}`} onClick={()=>setFilterStar(null)}>tất cả ({reviews.length})</button>
