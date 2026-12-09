@@ -5,11 +5,12 @@ import "../assets/scss/OrderDetail.css";
 import useAPI from "../redux/Hooks/useAPI.tsx";
 import type {Order} from "../redux/slices/orderSlice.tsx";
 import { useNavigate } from "react-router-dom";
+import {API_URL} from "../config/api.ts";
 function OrderDetail() {
     const { id } = useParams();
     const navigate = useNavigate();
     const { loading, data, error } = useAPI(
-        id ? `http://localhost:3001/orders/${id}` : ""
+        id ? `${API_URL}/orders/${id}` : ""
     );
     const order = data as Order | null;
     if (loading) {
@@ -44,7 +45,7 @@ function OrderDetail() {
         }
         try {
             const response = await fetch(
-                `http://localhost:3001/orders/${order.id}`,
+                `${API_URL}/orders/${order.id}`,
                 {
                     method: "DELETE"
                 }
