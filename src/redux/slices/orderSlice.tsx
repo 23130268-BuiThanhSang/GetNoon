@@ -1,5 +1,6 @@
 import { createSlice, createAsyncThunk, type PayloadAction } from "@reduxjs/toolkit";
 import type { CartSize, CartTopping } from "./cartSlice";
+import {API_URL} from "../../config/api.ts";
 
 export type OrderItem = {
     mealId: number;
@@ -34,7 +35,7 @@ type NewOrder = Omit<Order, "id" | "total" | "status" | "createdAt">;
 export const saveOrder = createAsyncThunk(
     "orders/saveOrder",
     async (order: Order) => {
-        const response = await fetch("http://localhost:3001/orders", {
+        const response = await fetch(`${API_URL}/orders`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"

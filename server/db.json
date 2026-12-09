@@ -166,7 +166,7 @@
       "name": "Cơm chiên dương châu",
       "description": "Cơm chiên với tôm, lạp xưởng, trứng, đậu Hà Lan và cà rốt.",
       "price": 38000,
-      "image": "https://placehold.co/600x400?text=Com+chien",
+      "image": "https://res.cloudinary.com/mlmcb0qt/image/upload/v1796747985/comchien.jpg",
       "category": "Món mặn",
       "rating": 4.4,
       "isFeatured": false,
@@ -656,15 +656,6 @@
       "rating": 5,
       "comment": "Cà phê đậm vị, vừa ngọt.",
       "createdAt": "2026-11-19T08:30:00"
-    },
-    {
-      "mealId": 1,
-      "userId": 0,
-      "userName": "Bùi Thanh Sang ",
-      "rating": 5,
-      "comment": "Món ăn quả thực sự rất ngon",
-      "createdAt": "2026-12-07T14:00:59.960Z",
-      "id": 8
     }
   ],
   "users": [

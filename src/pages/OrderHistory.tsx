@@ -3,6 +3,7 @@ import "../assets/scss/OrderHistory.css";
 import { Link } from "react-router-dom";
 import type { Order } from "../redux/slices/orderSlice";
 import useAPI from "../redux/Hooks/useAPI.tsx";
+import {API_URL} from "../config/api.ts";
 
 function OrderHistory() {
     const currentUser = JSON.parse(
@@ -11,7 +12,7 @@ function OrderHistory() {
 
     const { loading, data, error } = useAPI(
         currentUser
-            ? `http://localhost:3001/orders?userId=${encodeURIComponent(currentUser.id)}`
+            ? `${API_URL}/orders?userId=${encodeURIComponent(currentUser.id)}`
             : ""
     );
 
