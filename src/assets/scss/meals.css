@@ -34,8 +34,21 @@
 
 .search_group {
   display: flex;
-  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
   margin-top: 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.search_group > .filter_content:first-child {
+  flex: 7 1 0;
+  min-width: 0;
+}
+
+.search_group > .filter_content:last-child {
+  flex: 3 1 0;
+  min-width: 160px;
 }
 
 .title_filter {
@@ -69,7 +82,6 @@
   border: none;
   outline: none;
   padding: 5px;
-  min-width: 950px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
